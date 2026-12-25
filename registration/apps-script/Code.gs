@@ -32,8 +32,7 @@ var DEFAULT_SETTINGS = [
   ['bKash number', '', 'The club number people send money to'],
   ['Nagad number', '', 'Leave blank if Nagad is not used'],
   ['SMS key', '', 'Secret. Made by setup(). The phone forwarder must send it.'],
-  ['Alert email', '', 'Who hears about problems: no SMS for hours, unreadable SMS'],
-  ['Alert after hours', '6', 'No SMS for this long between 8am and 11pm sends an alert'],
+  ['Alert email', '', 'Who hears about an SMS with a TrxID that could not be read'],
   ['Email from name', 'NESS X Organizers', ''],
   ['Reply-to email', 'ndesc.organizers.2027@gmail.com', ''],
   ['QR image service', 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=', 'Gets only the random check code, never names or numbers. Blank = no QR image.'],
@@ -255,7 +254,6 @@ function runMatcher() {
   }
   toEmail.forEach(function (r) { sendPassEmail(r, false); });
   toReview.forEach(function (r) { sendReviewEmail(r); });
-  checkPhoneAlive();
 }
 
 function markPaymentUsed(psh, pays, trxId, regId) {
@@ -378,20 +376,8 @@ function mail(to, subject, html, important, qr) {
 
 // ---------------------------------------------------------------- alerts
 
-function checkPhoneAlive() {
-  var s = settings();
-  if (s['Registration open'] !== 'TRUE' || !s['Alert email']) return;
-  var hour = Number(Utilities.formatDate(new Date(), 'Asia/Dhaka', 'H'));
-  if (hour < 8 || hour >= 23) return;
-  var props = PropertiesService.getScriptProperties();
-  var last = Number(props.getProperty('lastSmsMs') || 0);
-  var lastAlert = Number(props.getProperty('lastAlertMs') || 0);
-  var hours = Number(s['Alert after hours'] || 6);
-  if (last && Date.now() - last > hours * 3600e3 && Date.now() - lastAlert > hours * 3600e3) {
-    sendAlert('No payment SMS for ' + hours + ' hours', 'Check the payment phone: is it on, charged, online, and is the forwarder app running?');
-    props.setProperty('lastAlertMs', String(Date.now()));
-  }
-}
+// The "No payment SMS for 6 hours" alert was removed (Mahmud, 25 Dec 2026): no such
+// emails to nasifnaser06@gmail.com or ndesc.organizers.2027@gmail.com.
 
 function sendAlert(subject, text) {
   var to = settings()['Alert email'];
