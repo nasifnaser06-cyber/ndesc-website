@@ -87,10 +87,10 @@ export const merch = {
     { title: "Faculty and relatives of students", text: "Add a delivery address on the form." },
   ],
   howTo: [
-    "Tap your size in the bar at the bottom of the screen, or find it in the chart above.",
-    "Press Pre-order. The form opens with your size already picked.",
+    "Find your size in the chart above.",
+    "Press Pre-order to open the form.",
     "Fill in your name, student status, WhatsApp number and phone number.",
-    "Alumni and non-students add a delivery address. Then submit the form.",
+    "Alumni and non-students add a delivery address. Pick your size and submit the form.",
   ],
 };
 
