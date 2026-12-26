@@ -1726,8 +1726,17 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-lead { margin: 0; max-width: 34ch; font-size: 1.0625rem; line-height: 1.6; color: var(--starlight); }
 .mshow-cam { position: relative; width: min(30rem, 84vw); aspect-ratio: 1000 / 1212; transform-origin: 0 0; perspective: 1800px; }
 .mshow-flip { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 50%; }
-.mshow-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 30px 44px rgba(4, 8, 20, 0.6)); }
-.mshow-front { transform: rotateY(180deg); }
+.mshow-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat; }
+.mshow-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 44px rgba(4, 8, 20, 0.6)); }
+.mshow-back { transform: translateZ(calc(var(--t, 0px) / 2)); }
+.mshow-front { transform: rotateY(180deg) translateZ(calc(var(--t, 0px) / 2)); }
+/* Outline-shaped layers for the turn: a darkening veil on each face, and the thickness slices. */
+.mshow-shade, .mshow-slice { position: absolute; inset: 0; pointer-events: none; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.mshow-shade.mb { -webkit-mask-image: var(--mb); mask-image: var(--mb); }
+.mshow-shade.mf { -webkit-mask-image: var(--mf); mask-image: var(--mf); }
+.mshow-slice { -webkit-mask-image: var(--mc); mask-image: var(--mc); }
+.mshow-shade { background: #0b1222; opacity: 0; }
+.mshow-slice { display: none; transform: translateZ(calc(var(--t, 0px) * var(--z, 0))); }
 .mshow-lines { display: none; }
 .mshow-callouts { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); width: min(var(--wrap), 100%); }
 .mshow-box { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s5); border-radius: 18px; background: #1c2847; border: 1px solid var(--line); }
@@ -1739,7 +1748,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   html.motion .mshow { height: 940svh; }
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
-  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
+  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; perspective: 1700px; }
+  html.motion .mshow-slice { display: block; }
   html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
   html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
   html.motion .mshow-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }

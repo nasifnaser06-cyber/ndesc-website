@@ -21,6 +21,22 @@ import { merch, merchCallouts } from "@/content/merch";
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
 const TOTAL = 8.4; // screens of scrolling while the stage is pinned
+const DEPTH = 0.15; // the hoodie's thickness during the turn, as a fraction of its width
+
+/**
+ * The turn is 3D (Mahmud, 27 Dec 2026: "make it 3d which seems realistic"). Between the back and
+ * the front pictures sit thin layers cut to the hoodie's own outline, spread through its
+ * thickness, so it shows volume while it turns instead of a flat card. Layers nearer the middle
+ * are darker, each side dims as it turns away from the light, and the hoodie dips slightly in
+ * size at the edge-on moment. The layers use only the outline the two pictures share
+ * (hoodie-core-mask.png), so none peeks out behind a face.
+ */
+const SLICES = Array.from({ length: 41 }, (_, i) => -0.5 + (i + 0.5) / 41);
+const sliceColour = (z: number) => {
+  const d = 1 - Math.abs(z) * 2; // 1 in the middle, 0 at the faces
+  const mix = (a: number, b: number) => Math.round(a + (b - a) * d);
+  return `rgb(${mix(200, 150)}, ${mix(180, 131)}, ${mix(152, 104)})`;
+};
 
 type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; flip: number; o?: number };
 
@@ -37,7 +53,7 @@ function keys(phone: boolean): Key[] {
     { t: 2.4, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
     { t: 3.0, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
     { t: 3.5, a: C, to: look, s: 1, rz: 0, flip: 0 },
-    { t: 3.9, a: C, to: look, s: 1, rz: 0, flip: 1 },
+    { t: 3.68, a: C, to: look, s: 1, rz: 0, flip: 1 }, // the turn: about half the scroll of the other moves
     { t: 4.5, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
     { t: 5.1, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
     { t: 5.7, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0, flip: 1 },
@@ -68,6 +84,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
   const cam = useRef<HTMLDivElement>(null);
   const flip = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
+  const shades = useRef<(HTMLElement | null)[]>([]);
   const boxes = useRef<(HTMLLIElement | null)[]>([]);
   const lines = useRef<(SVGGElement | null)[]>([]);
 
@@ -104,7 +121,12 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const dx = mix(A.dx, B.dx), dy = mix(A.dy, B.dy), s = mix(A.s, B.s);
       cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
       cm.style.opacity = mix(A.o, B.o).toFixed(3);
-      fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg) rotateY(${(mix(A.flip, B.flip) * 180).toFixed(2)}deg)`;
+      const turn = mix(A.flip, B.flip) * Math.PI; // 0 = back facing us, pi = front facing us
+      const dip = 1 - 0.07 * Math.sin(turn);
+      fl.style.setProperty("--t", `${(W * DEPTH).toFixed(1)}px`);
+      fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg) rotateY(${((turn * 180) / Math.PI).toFixed(2)}deg) scale(${dip.toFixed(4)})`;
+      const away = (1 - Math.abs(Math.cos(turn))) * 0.6; // how far each face has turned from the light
+      shades.current.forEach((sh) => sh && (sh.style.opacity = away.toFixed(3)));
 
       const oc = ramp(t, WINDOWS.copy);
       cp.style.opacity = oc.toFixed(3);
@@ -170,11 +192,25 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
           <p className="mshow-lead">The star map on the back is the sky above Notre Dame College on {merch.date}. Keep scrolling to see every detail.</p>
         </div>
         <div ref={cam} className="mshow-cam" aria-hidden="true">
-          <div ref={flip} className="mshow-flip">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mshow-face mshow-back" src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={980} height={883} decoding="async" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mshow-face mshow-front" src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={1000} height={1212} decoding="async" />
+          <div
+            ref={flip}
+            className="mshow-flip"
+            style={{ ["--mb" as string]: `url("${bp}/merch/hoodie-back-500.webp")`, ["--mf" as string]: `url("${bp}/merch/hoodie-front-520.webp")`, ["--mc" as string]: `url("${bp}/merch/hoodie-core-mask.png")` }}
+          >
+            <div className="mshow-face mshow-back">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={980} height={883} decoding="async" />
+              <i className="mshow-shade mb" ref={(el) => { shades.current[0] = el; }} />
+            </div>
+            {SLICES.map((z) => (
+              <i key={z} className="mshow-slice" style={{ ["--z" as string]: z.toFixed(3), background: sliceColour(z) }} />
+            ))}
+
+            <div className="mshow-face mshow-front">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={1000} height={1212} decoding="async" />
+              <i className="mshow-shade mf" ref={(el) => { shades.current[1] = el; }} />
+            </div>
           </div>
         </div>
         <svg className="mshow-lines" aria-hidden="true">
