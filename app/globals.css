@@ -1729,9 +1729,10 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-flip { position: absolute; inset: 0; transform-origin: 50% 50%; filter: drop-shadow(0 30px 44px rgba(4, 8, 20, 0.6)); }
 .mshow-face { position: absolute; inset: 0; }
 .mshow-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-/* The turn (back, three in-between angles, front) is a scroll-driven image sequence. Without the
-   show only the back is drawn. */
-.mshow-turn, .mshow-front { display: none; }
+/* The turn is a scroll-scrubbed image sequence on a canvas between the real back and front
+   pictures. Without the show only the back is drawn. */
+.mshow-seq { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.mshow-front { display: none; }
 .mshow-lines { display: none; }
 .mshow-callouts { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); width: min(var(--wrap), 100%); }
 .mshow-box { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s5); border-radius: 18px; background: #1c2847; border: 1px solid var(--line); }
@@ -1744,7 +1745,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   html.motion .mshow { height: 940svh; }
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
   html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
-  html.motion .mshow-turn, html.motion .mshow-front { display: block; opacity: 0; }
+  html.motion .mshow-seq, html.motion .mshow-front { display: block; opacity: 0; }
   html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
   html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
   html.motion .mshow-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
