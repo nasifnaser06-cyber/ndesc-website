@@ -19,6 +19,8 @@ export default function SiteBg() {
   const pathname = usePathname() ?? "/";
   const bare = bp && pathname.startsWith(bp) ? pathname.slice(bp.length) || "/" : pathname;
   if (bare === "/ness" || bare.startsWith("/ness/")) return null;
+  // The merch page brings its own navy backdrop to match the hoodie poster (26 Dec 2026).
+  if (bare === "/merch" || bare.startsWith("/merch/")) return null;
   // Every page but the homepage: only the dark blue-green tint, no photo (Mahmud, 27 Nov 2026).
   if (bare !== "/") return <div className="home-bg site-tint" aria-hidden="true" />;
   return (
