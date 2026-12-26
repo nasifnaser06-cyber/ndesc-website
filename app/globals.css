@@ -1617,25 +1617,23 @@ body:has(.home-bg:not(.site-tint)) .sky .stars { display: none; }
 .photo-figure figcaption { font-size: 0.875rem; color: var(--haze); }
 
 /* ===== Merch page (ndesc.com/merch, 26 Dec 2026) =====
-   Matches the hoodie poster: navy #151E35 ground, sand #D9C3AB type and accents, Montserrat caps,
-   four-point sparkles and the 1992 star map as a faint watermark. The page brings its own backdrop. */
+   Option C, the star map story (Mahmud, 26 Dec 2026): the 1992 star map draws itself, the hoodie
+   turns around as you scroll with close-ups popping out, and a pre-order bar with sizes stays at
+   the bottom. Bold motion (rion-motion-core and -web). Navy #151E35 and sand #D9C3AB from the
+   hoodie poster, Montserrat caps, four-point sparkles. Reduced motion: everything still, short fades. */
 .merch-bg {
   position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60rem 40rem at 78% 18%, rgba(48, 66, 108, 0.55), transparent 70%),
-    radial-gradient(50rem 36rem at 8% 92%, rgba(40, 56, 94, 0.45), transparent 70%),
+    radial-gradient(56rem 38rem at 50% 22%, rgba(48, 66, 108, 0.5), transparent 70%),
+    radial-gradient(50rem 36rem at 8% 96%, rgba(40, 56, 94, 0.4), transparent 70%),
     #151e35;
   transform: translateZ(0); contain: strict;
-}
-.merch-bg::after {
-  content: ""; position: absolute; width: min(70rem, 120vw); aspect-ratio: 1; right: -18rem; top: 50%;
-  transform: translateY(-50%); background: var(--merch-map) center / contain no-repeat; opacity: 0.06;
 }
 html:has(.merch-bg) { background: #151e35; }
 body:has(.merch-bg) { background: transparent; }
 body:has(.merch-bg) main,
 body:has(.merch-bg) .site-footer {
-  --m-sand: #d9c3ab; --m-sand-light: #ece0cf; --m-ink: #151e35;
+  --m-sand: #d9c3ab; --m-sand-light: #ece0cf; --m-ink: #151e35; --m-raised: rgba(28, 40, 71, 0.72);
   --starlight: #f1e9de; /* body text on navy */
   --haze: #c2b6a6; /* muted text on navy, 8.6:1 */
   --sprout: #d9c3ab; /* links, focus */
@@ -1643,7 +1641,7 @@ body:has(.merch-bg) .site-footer {
   --line: rgba(217, 195, 171, 0.22);
 }
 body:has(.merch-bg) .site-header { --header-glass: rgba(21, 30, 53, 0.84); --header-menu: rgba(21, 30, 53, 0.55); --header-solid: #151e35; }
-body:has(.merch-bg) .site-footer { background: rgba(16, 23, 42, 0.7); }
+body:has(.merch-bg) .site-footer { background: rgba(16, 23, 42, 0.7); padding-bottom: 6.5rem; }
 @media (prefers-reduced-transparency: reduce) { body:has(.merch-bg) .site-footer { background: #10172a; } }
 body:has(.merch-bg) main { font-family: "Montserrat", system-ui, sans-serif; font-weight: 600; }
 body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
@@ -1651,71 +1649,135 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-kicker { margin: 0; color: var(--m-sand); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .merch-h2 { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.12; color: var(--m-sand); }
 .merch-muted { color: var(--haze); }
-
+.merch-title { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; color: var(--m-sand); font-size: clamp(3.25rem, 8vw, 5rem); line-height: 0.92; letter-spacing: 0.01em; }
+.merch-title span { display: block; font-size: 0.36em; letter-spacing: 0.06em; color: var(--starlight); margin-bottom: 0.18em; }
+.merch-tag { background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 1rem; }
+.merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--starlight); }
 .merch-btn { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-inline: var(--s6); }
 .merch-btn:hover { background: var(--m-sand-light); border-color: var(--m-sand-light); color: var(--m-ink); }
-.merch-btn-ghost { border-color: var(--m-sand); color: var(--m-sand); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 800; }
-.merch-btn-ghost:hover { background: rgba(217, 195, 171, 0.12); color: var(--m-sand-light); }
-
-/* Hero */
-.merch-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s7); align-items: center; padding-block: var(--s7) var(--s8); }
-.merch-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
-.merch-seal { width: 88px; height: 88px; border-radius: 50%; margin-bottom: var(--s2); }
-.merch-title { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; color: var(--m-sand); font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: 0.92; letter-spacing: 0.01em; }
-.merch-title span { display: block; font-size: 0.36em; letter-spacing: 0.06em; color: var(--starlight); margin-bottom: 0.18em; }
-.merch-fit { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); font-weight: 800; font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--starlight); }
-.merch-dot { margin-right: var(--s2); color: var(--m-sand); }
-.merch-tags { margin: var(--s2) 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
-.merch-tag { background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 1.0625rem; }
-.merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.25rem; color: var(--starlight); }
-.merch-price { margin: var(--s2) 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3); }
-.merch-price strong { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--m-sand); line-height: 1; }
-.merch-price span { color: var(--haze); font-size: 0.9375rem; }
-.merch-price-center { justify-content: center; }
-.merch-actions { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s2); }
-
-.merch-hero-art { position: relative; aspect-ratio: 1 / 1.02; }
-.merch-hero-art img { position: absolute; height: auto; filter: drop-shadow(0 24px 36px rgba(4, 8, 20, 0.55)); }
-.merch-front { width: 66%; right: 0; top: 0; }
-.merch-back { width: 64%; left: 0; bottom: 0; }
 .merch-sparkle { position: absolute; fill: var(--m-sand, #d9c3ab); }
-.merch-hero-art .s1 { left: 10%; top: 8%; }
-.merch-hero-art .s2 { left: 24%; top: 3%; }
-.merch-hero-art .s3 { right: 2%; bottom: 14%; }
-.merch-hero-art .s4 { right: 10%; bottom: 7%; }
+@keyframes merch-twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: 0.4; transform: scale(0.72) rotate(20deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  .merch-sparkle { animation: merch-twinkle 3.6s ease-in-out infinite; transform-origin: center; }
+  .merch-sparkle { animation: merch-twinkle 3.2s ease-in-out infinite; transform-origin: center; }
   .merch-sparkle.s2, .merch-sparkle.c2 { animation-delay: 1.1s; }
   .merch-sparkle.s3 { animation-delay: 0.5s; }
   .merch-sparkle.s4 { animation-delay: 1.8s; }
 }
-@keyframes merch-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.78); } }
 
-/* Sections */
+/* 1. Opening: the star map draws itself. Lines trace from the centre outwards (each path's --d),
+   the ring draws round from the top, then the real artwork fades in over the lines so the
+   end state is the exact print. Without the `motion` class the artwork simply shows. */
+.mhero { min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding-block: var(--s4) 6rem; }
+.mhero-map { position: relative; width: min(26rem, 74vw, 38svh); aspect-ratio: 1; margin-bottom: var(--s2); }
+.mmap, .mmap-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mmap { overflow: visible; opacity: 0; }
+.mmap-ring, .mmap-lines path { fill: none; stroke: var(--m-sand); stroke-linecap: round; stroke-linejoin: round; }
+.mmap-ring { stroke-width: 15; }
+.mmap-lines path { stroke-width: 8.5; }
+.mhero-map .s1 { left: -14%; top: 8%; }
+.mhero-map .s2 { left: -4%; top: -4%; }
+.mhero-map .s3 { right: -12%; bottom: 14%; }
+.mhero-map .s4 { right: -3%; bottom: 3%; }
+.mhero-date { margin: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; color: var(--m-sand); }
+.mhero-k { margin-top: var(--s4); }
+.mhero-lead { margin: 0; max-width: 34ch; color: var(--starlight); font-size: 1.0625rem; line-height: 1.55; }
+.mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
+.mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
+.mhero-cue:hover { color: var(--m-sand); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .mmap { opacity: 1; animation: mmap-out 0.6s ease 2.5s forwards; }
+  html.motion .mmap-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
+  html.motion .mmap-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0.3s) forwards; }
+  html.motion .mmap-art { opacity: 0; animation: mfade-in 0.6s ease 2.3s forwards; }
+  html.motion .mhero-map { animation: mmap-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  html.motion :is(.mhero-date, .mhero-k, .mhero-t, .mhero-lead, .mhero-tags, .mhero-cue) { opacity: 0; animation: mrise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  html.motion .mhero-date { animation-delay: 1.5s; }
+  html.motion .mhero-k { animation-delay: 1.2s; }
+  html.motion .mhero-t { animation-delay: 1.32s; }
+  html.motion .mhero-lead { animation-delay: 1.5s; }
+  html.motion .mhero-tags { animation-delay: 1.68s; }
+  html.motion .mhero-cue { animation-delay: 2.4s; }
+  html.motion .mhero-cue svg { animation: mcue 1.8s ease-in-out 3.2s infinite; }
+  html.motion .mhero-map .merch-sparkle { opacity: 0; animation: mpop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s forwards, merch-twinkle 3.2s ease-in-out 2.6s infinite; }
+}
+@keyframes mmap-draw { to { stroke-dashoffset: 0; } }
+@keyframes mmap-out { to { opacity: 0; } }
+@keyframes mfade-in { to { opacity: 1; } }
+@keyframes mmap-settle { from { transform: scale(0.92) rotate(-8deg); } to { transform: none; } }
+@keyframes mrise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes mpop { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+@keyframes mcue { 0%, 100% { transform: none; } 50% { transform: translateY(6px); } }
+
+/* 2. The story: the hoodie stays put while steps scroll past. Back to front is a turn (rotateY
+   through 90deg: the leaving side turns away, then the new side turns in); close-ups pop out of
+   the front in a round loupe with a line drawn from the spot they show. */
+.mstory { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s7); width: min(var(--wrap), 100% - 2 * var(--s5)); margin-inline: auto; }
+.mstory-stage { position: sticky; top: 4.5rem; height: calc(100svh - 11rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); }
+.mstory-box { position: relative; width: min(100%, calc((100svh - 14rem) * 0.825)); aspect-ratio: 1000 / 1212; perspective: 1400px; }
+.mframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: rotateY(90deg) scale(0.92); backface-visibility: hidden; filter: drop-shadow(0 26px 40px rgba(4, 8, 20, 0.55)); transition: transform 0.42s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.2s ease 0.22s; }
+.mframe.on { opacity: 1; transform: none; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, opacity 0.2s ease 0.4s; }
+.mframe-back { transform-origin: 50% 50%; }
+.mstory-box[data-zoomed] .mframe.on { opacity: 0.72; transform: scale(0.96); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.mloupe { position: absolute; inset: 0; pointer-events: none; }
+.mloupe-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mloupe-line path { fill: none; stroke: var(--m-sand); stroke-width: 0.45; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.25s ease; }
+.mloupe-line circle { fill: var(--m-sand); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.2s ease; }
+.mloupe img { position: absolute; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--m-sand-light); background: var(--m-sand); box-shadow: 0 18px 40px rgba(4, 8, 20, 0.55); opacity: 0; transform: scale(0.3); transition: transform 0.25s ease, opacity 0.2s ease; }
+.mloupe.on .mloupe-line circle { transform: scale(1); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s; }
+.mloupe.on .mloupe-line path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.3s; }
+.mloupe.on img { opacity: 1; transform: none; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s, opacity 0.25s ease 0.6s; }
+.mstory-dots { display: flex; gap: 6px; }
+.mstory-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(217, 195, 171, 0.3); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
+.mstory-dots span.on { width: 26px; background: var(--m-sand); }
+.mstory-steps { list-style: none; margin: 0; padding: 18vh 0 30vh; }
+.mstory-step { min-height: 78svh; display: flex; align-items: center; }
+.mstory-card { width: 100%; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Dimming waits for the motion class, so without JavaScript every card stays readable. */
+html.motion .mstory-card { opacity: 0.3; transform: translateY(24px) scale(0.97); }
+html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
+.mstory-card h3 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--m-sand); }
+.mstory-card p { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+.mstory-card p.merch-kicker { font-size: 0.8125rem; }
+.mstory-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.875rem !important; }
+
+/* 3. Pre-order bar with sizes: fixed at the bottom, slides up once the map has drawn. */
+.mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(16, 23, 42, 0.86); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-top: 1px solid rgba(217, 195, 171, 0.25); padding-bottom: env(safe-area-inset-bottom); }
+.mbar-in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s5); padding-block: var(--s3); }
+.mbar-price { margin: 0; display: flex; flex-direction: column; line-height: 1.1; }
+.mbar-price strong { font-size: 1.5rem; font-weight: 800; color: var(--m-sand); }
+.mbar-price span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); }
+.mbar-pick { display: flex; align-items: center; justify-content: center; gap: var(--s4); flex-wrap: wrap; }
+.mbar-sizes { display: flex; gap: 6px; }
+.mbar-size { min-width: 48px; min-height: 44px; padding: 0 var(--s3); border-radius: 10px; border: 1.5px solid rgba(217, 195, 171, 0.5); background: transparent; color: var(--m-sand); font: 800 0.9375rem/1 "Montserrat", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease-out; }
+.mbar-size:hover { border-color: var(--m-sand); background: rgba(217, 195, 171, 0.1); }
+.mbar-size:active { transform: scale(0.94); }
+.mbar-size[aria-pressed="true"] { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); }
+.mbar-size:focus-visible { outline: 3px solid var(--m-sand-light); outline-offset: 2px; }
+.mbar-fit { margin: 0; min-width: 15rem; font-size: 0.875rem; color: var(--haze); font-variant-numeric: tabular-nums; }
+.mbar-go { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .mbar { animation: mbar-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both; }
+  .mbar-size[aria-pressed="true"] { animation: mpress 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+@keyframes mbar-in { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes mpress { 0% { transform: scale(0.9); } 100% { transform: none; } }
+
+/* 4. The rest: size chart, who can order, how to pre-order, last call. */
 .merch-section { padding-block: var(--s7); display: flex; flex-direction: column; gap: var(--s5); }
-.merch-details { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
-.merch-detail { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border-radius: 18px; background: rgba(28, 40, 71, 0.72); border: 1px solid var(--line); }
-.merch-detail img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 2px solid var(--m-sand-light); background: var(--m-sand); }
-.merch-detail h3 { margin: var(--s2) 0 0; font-size: 1.0625rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--m-sand); }
-.merch-detail p { margin: 0; color: var(--haze); }
-
-.merch-story { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
-.merch-map { margin: 0; display: flex; flex-direction: column; gap: var(--s3); }
-.merch-map img { width: 100%; height: auto; border-radius: 28px; background: var(--m-sand); }
-.merch-story-copy { display: flex; flex-direction: column; gap: var(--s4); }
-.merch-story-copy p { margin: 0; font-size: 1.125rem; line-height: 1.6; }
-.merch-story-copy p.merch-kicker { font-size: 0.875rem; }
-
-.merch-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: rgba(28, 40, 71, 0.72); }
-.merch-table { width: 100%; border-collapse: collapse; min-width: 19rem; text-align: center; font-variant-numeric: tabular-nums; }
+.merch-price { margin: var(--s2) 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3); }
+.merch-price strong { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--m-sand); line-height: 1; }
+.merch-price span { color: var(--haze); font-size: 0.9375rem; }
+.merch-price-center { justify-content: center; }
+.merch-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--m-raised); }
+.merch-table { width: 100%; border-collapse: collapse; min-width: 19rem; font-variant-numeric: tabular-nums; }
 .merch-table th, .merch-table td { padding: var(--s4); border-top: 1px solid var(--line); text-align: center; }
 .merch-table thead th { border-top: 0; background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; font-size: 1.0625rem; }
-.merch-table tbody th, .merch-table thead th:first-child { text-align: left; color: var(--m-sand); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; }
-.merch-table thead th:first-child { color: var(--m-ink); }
+.merch-table tbody th, .merch-table thead th:first-child { text-align: left; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; }
+.merch-table tbody th { color: var(--m-sand); }
 .merch-table td { font-size: 1.25rem; font-weight: 800; color: var(--starlight); }
-
 .merch-order { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
-.merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: rgba(28, 40, 71, 0.72); border: 1px solid var(--line); }
+.merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
 .merch-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
 .merch-who li { display: flex; flex-direction: column; gap: 2px; padding-left: var(--s4); border-left: 3px solid var(--m-sand); }
@@ -1724,8 +1786,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-steps { margin: 0; padding: 0; list-style: none; counter-reset: mstep; display: flex; flex-direction: column; gap: var(--s4); }
 .merch-steps li { counter-increment: mstep; display: grid; grid-template-columns: 2rem 1fr; gap: var(--s3); align-items: start; }
 .merch-steps li::before { content: counter(mstep); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--m-sand); color: var(--m-ink); font-weight: 800; }
-
-.merch-cta { position: relative; display: flex; flex-direction: column; gap: var(--s5); align-items: center; text-align: center; padding: var(--s8) var(--s5); border-radius: 24px; background: rgba(28, 40, 71, 0.72); border: 1px solid var(--line); }
+.merch-cta { position: relative; display: flex; flex-direction: column; gap: var(--s5); align-items: center; text-align: center; padding: var(--s8) var(--s5); border-radius: 24px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-cta .c1 { left: 8%; top: 18%; }
 .merch-cta .c2 { left: 13%; top: 34%; }
 .merch-follow { display: flex; flex-direction: column; align-items: center; gap: var(--s2); margin-top: var(--s3); }
@@ -1733,20 +1794,40 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-follow .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); }
 
 @media (max-width: 900px) {
-  .merch-hero { grid-template-columns: 1fr; padding-block: var(--s5) var(--s6); gap: var(--s6); }
-  .merch-hero-art { order: -1; width: min(100%, 32rem); margin-inline: auto; }
-  .merch-details { grid-template-columns: 1fr; }
-  .merch-detail { display: grid; grid-template-columns: 6.5rem 1fr; grid-template-rows: auto 1fr; column-gap: var(--s4); row-gap: var(--s1); align-items: start; }
-  .merch-detail img { grid-row: 1 / span 2; }
-  .merch-detail h3 { margin: 0; }
-  .merch-story { grid-template-columns: 1fr; gap: var(--s5); }
+  /* The stage sits at the top of the screen; the step cards scroll up over its lower edge. */
+  .mstory { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mstory-stage, .mstory-steps { grid-area: 1 / 1; }
+  .mstory-stage { top: 0.25rem; height: 50svh; z-index: 1; gap: var(--s2); }
+  .mstory-box { width: min(100%, calc((50svh - 2rem) * 0.825)); }
+  .mstory-steps { position: relative; z-index: 2; padding: 58svh 0 30svh; }
+  .mstory-step { min-height: 66svh; align-items: center; }
+  .mstory-card { background: #1c2847; padding: var(--s5); width: 100%; }
+  html.motion .mstory-card { opacity: 0; } /* cards passing over the hoodie vanish */
+  .mbar-in { grid-template-columns: 1fr auto; grid-template-areas: "pick pick" "price go"; gap: var(--s2) var(--s3); padding-block: var(--s2) var(--s3); }
+  .mbar-pick { grid-area: pick; justify-content: space-between; gap: var(--s2) var(--s3); }
+  .mbar-price { grid-area: price; flex-direction: row; align-items: baseline; gap: var(--s2); }
+  .mbar-go { grid-area: go; min-height: 44px; padding-inline: var(--s5); }
+  .mbar-fit { min-width: 0; flex: 1 1 10rem; font-size: 0.8125rem; text-align: right; }
+  .mbar-size { min-width: 44px; padding: 0 var(--s2); }
+  body:has(.merch-bg) .site-footer { padding-bottom: 9.5rem; }
   .merch-order { grid-template-columns: 1fr; }
   .merch-cta { padding: var(--s7) var(--s4); }
+  .merch-cta .c1, .merch-cta .c2 { display: none; }
   .merch-table th, .merch-table td { padding: var(--s3) var(--s2); }
   .merch-table tbody th, .merch-table thead th:first-child { padding-left: var(--s3); font-size: 0.75rem; }
   .merch-table td { font-size: 1.0625rem; }
-  .merch-cta .c1, .merch-cta .c2 { display: none; }
+}
+@media (max-width: 420px) { .mbar-fit { flex-basis: 100%; text-align: left; } }
+@media (prefers-reduced-motion: reduce) {
+  .mframe, .mframe.on, .mstory-box[data-zoomed] .mframe.on { transform: none; transition: opacity 0.25s ease; }
+  .mloupe img, .mloupe.on img, .mloupe-line circle, .mloupe.on .mloupe-line circle { transform: none; transition: opacity 0.25s ease; }
+  .mloupe-line path { stroke-dashoffset: 0; opacity: 0; transition: opacity 0.25s ease; }
+  .mloupe.on .mloupe-line path { opacity: 1; }
+  .mloupe-line circle { opacity: 0; }
+  .mloupe.on .mloupe-line circle { opacity: 1; }
+  html.motion .mstory-card, html.motion .mstory-step.on .mstory-card { transform: none; transition: opacity 0.25s ease; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .merch-detail, .merch-card, .merch-cta, .merch-table-wrap { background: #1c2847; }
+  .mbar { background: #10172a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .merch-card, .merch-cta, .merch-table-wrap, .mstory-card { background: #1c2847; }
 }
