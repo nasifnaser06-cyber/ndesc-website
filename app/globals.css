@@ -1670,10 +1670,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
    end state is the exact print. Without the `motion` class the artwork simply shows. */
 .mhero { min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding-block: var(--s4) 6rem; }
 .mhero-map { position: relative; width: min(26rem, 74vw, 38svh); aspect-ratio: 1; margin-bottom: var(--s2); }
-.mmap, .mmap-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The artwork carries a 29px margin round the 1402 box so the ring's bottom edge isn't clipped. */
-.mmap-art { inset: auto; left: -2.07%; top: -2.07%; width: 104.14%; height: 104.14%; }
-.mmap { overflow: visible; opacity: 0; }
+/* The drawn lines are the finished map: nothing is swapped in after the drawing (Mahmud, 27 Dec 2026). */
+.mmap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mmap-ring, .mmap-lines path { fill: none; stroke: var(--m-sand); stroke-linecap: round; stroke-linejoin: round; }
 .mmap-ring { stroke-width: 15; }
 .mmap-lines path { stroke-width: 8.5; }
@@ -1689,10 +1687,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-cue:hover { color: var(--m-sand); }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mmap { opacity: 1; animation: mmap-out 0.6s ease 2.5s forwards; }
   html.motion .mmap-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
   html.motion .mmap-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0.3s) forwards; }
-  html.motion .mmap-art { opacity: 0; animation: mfade-in 0.6s ease 2.3s forwards; }
   html.motion .mhero-map { animation: mmap-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   html.motion :is(.mhero-date, .mhero-k, .mhero-t, .mhero-lead, .mhero-tags, .mhero-cue) { opacity: 0; animation: mrise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   html.motion .mhero-date { animation-delay: 1.5s; }
@@ -1705,8 +1701,6 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   html.motion .mhero-map .merch-sparkle { opacity: 0; animation: mpop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s forwards, merch-twinkle 3.2s ease-in-out 2.6s infinite; }
 }
 @keyframes mmap-draw { to { stroke-dashoffset: 0; } }
-@keyframes mmap-out { to { opacity: 0; } }
-@keyframes mfade-in { to { opacity: 1; } }
 @keyframes mmap-settle { from { transform: scale(0.92) rotate(-8deg); } to { transform: none; } }
 @keyframes mrise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes mpop { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
