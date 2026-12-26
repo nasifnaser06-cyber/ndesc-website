@@ -1746,6 +1746,46 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
 .mstory-card p.merch-kicker { font-size: 0.8125rem; }
 .mstory-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.875rem !important; }
 
+/* 1b. Parallax rise (preview, 27 Dec 2026, after the @edgedotdesign parallax reference):
+   the opening drifts up and fades (--h, set on .mhero), then the pinned stage shows three star
+   layers moving at different speeds while the hoodie climbs from the bottom edge, tilted, and turns
+   upright (--rise); the landing text fades in beside it (--text). Values come from MerchRise.tsx. */
+.mhero { transform: translate3d(0, calc(var(--h, 0) * -110px), 0) scale(calc(1 - var(--h, 0) * 0.06)); opacity: calc(1 - var(--h, 0) * 0.95); transform-origin: 50% 30%; will-change: transform, opacity; }
+.mrise { position: relative; height: 270svh; }
+.mrise-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.mrise-layer { position: absolute; left: 0; right: 0; top: -10%; width: 100%; height: 135%; pointer-events: none; will-change: transform; }
+.mrise-far { transform: translate3d(0, calc(var(--p, 0) * -4%), 0); }
+.mrise-mid { transform: translate3d(0, calc(var(--p, 0) * -12%), 0); }
+.mrise-near { transform: translate3d(0, calc(var(--p, 0) * -24%), 0); opacity: 0.9; }
+.mrise-map path { fill: none; stroke: #d9c3ab; stroke-width: 7; stroke-linecap: round; opacity: 0.13; }
+.mrise-map { transform-box: fill-box; }
+.mrise-grid { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: var(--s7); }
+.mrise-copy { display: flex; flex-direction: column; gap: var(--s4); opacity: var(--text, 0); transform: translate3d(calc((1 - var(--text, 0)) * -40px), 0, 0); }
+.mrise-title { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.02; }
+.mrise-lead { margin: 0; max-width: 32ch; font-size: 1.125rem; line-height: 1.6; color: var(--starlight); }
+.mrise-hoodie { position: relative; justify-self: center; width: min(34rem, 44vw); transform: translate3d(0, calc((1 - var(--rise, 0)) * 62svh), 0) rotate(calc((1 - var(--rise, 0)) * -24deg)) scale(calc(0.8 + var(--rise, 0) * 0.2)); will-change: transform; }
+.mrise-hoodie img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 44px rgba(4, 8, 20, 0.6)); }
+.mrise-glow { position: absolute; left: 12%; right: 12%; bottom: -6%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(217, 195, 171, 0.32), rgba(217, 195, 171, 0)); opacity: var(--text, 0); transform: scaleX(calc(0.6 + var(--text, 0) * 0.4)); }
+@media (max-width: 900px) {
+  /* Lighter on phones: shorter scroll, smaller moves, hoodie above the text. */
+  .mrise { height: 220svh; }
+  .mrise-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; align-content: center; gap: var(--s4); padding-block: 4.5rem 5.5rem; text-align: center; }
+  .mrise-hoodie { grid-row: 1; align-self: end; width: min(82vw, 46svh * 1.1); transform: translate3d(0, calc((1 - var(--rise, 0)) * 60svh), 0) rotate(calc((1 - var(--rise, 0)) * -16deg)) scale(calc(0.86 + var(--rise, 0) * 0.14)); }
+  .mrise-copy { grid-row: 2; align-items: center; transform: translate3d(0, calc((1 - var(--text, 0)) * 24px), 0); }
+  .mrise-title { font-size: clamp(1.625rem, 7.4vw, 2.25rem); }
+  .mrise-lead { font-size: 1rem; }
+  .mrise-far { transform: translate3d(0, calc(var(--p, 0) * -2%), 0); }
+  .mrise-mid { transform: translate3d(0, calc(var(--p, 0) * -6%), 0); }
+  .mrise-near { transform: translate3d(0, calc(var(--p, 0) * -12%), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mhero { transform: none; opacity: 1; }
+  .mrise { height: auto; }
+  .mrise-stage { position: relative; height: auto; min-height: 100svh; }
+  .mrise-layer, .mrise-hoodie, .mrise-copy { transform: none; opacity: 1; }
+  .mrise-glow { opacity: 1; transform: none; }
+}
+
 /* 3. Pre-order bar with sizes: fixed at the bottom, slides up once the map has drawn. */
 .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(16, 23, 42, 0.86); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-top: 1px solid rgba(217, 195, 171, 0.25); padding-bottom: env(safe-area-inset-bottom); }
 .mbar-in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s5); padding-block: var(--s3); }
