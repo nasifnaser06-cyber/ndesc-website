@@ -33,7 +33,7 @@ export default function MerchBar() {
               </button>
             ))}
           </div>
-          <p className="mbar-fit" aria-live="polite" aria-atomic="true">
+          <p className="mbar-fit" aria-live="polite" aria-atomic="true" data-picked={picked ? "true" : undefined}>
             {picked ? `${picked.size}: chest ${picked.chest} in, length ${picked.length} in` : "Tap a size to see its measurements"}
           </p>
         </div>
