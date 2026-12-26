@@ -1711,11 +1711,9 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
    MerchShow.tsx works out every frame from the scroll position (so it reverses on scroll up) and
    writes transforms and opacity; these rules only lay things out. The pinned version needs the
    site's `motion` class and no reduced-motion setting; otherwise it is a still picture with cards. */
-.mhero { transform: translate3d(0, calc(var(--h, 0) * -110px), 0) scale(calc(1 - var(--h, 0) * 0.06)); opacity: calc(1 - var(--h, 0) * 0.95); transform-origin: 50% 30%; }
+.mhero { transform-origin: 50% 30%; } /* drift and fade set directly by MerchShow (no inherited CSS variables) */
 .mrise-layer { position: absolute; left: 0; right: 0; top: -10%; width: 100%; height: 135%; pointer-events: none; }
-.mrise-far { transform: translate3d(0, calc(var(--p, 0) * -4%), 0); }
-.mrise-mid { transform: translate3d(0, calc(var(--p, 0) * -12%), 0); }
-.mrise-near { transform: translate3d(0, calc(var(--p, 0) * -24%), 0); opacity: 0.9; }
+.mrise-near { opacity: 0.9; }
 .mrise-map path { fill: none; stroke: #d9c3ab; stroke-width: 7; stroke-linecap: round; opacity: 0.13; }
 
 /* Still version (no JavaScript, or reduced motion): hoodie back, landing text, the four details as cards. */
@@ -1725,8 +1723,11 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-title { font-size: clamp(1.75rem, 4.4vw, 3.25rem); line-height: 1.04; }
 .mshow-lead { margin: 0; max-width: 34ch; font-size: 1.0625rem; line-height: 1.6; color: var(--starlight); }
 .mshow-cam { position: relative; width: min(30rem, 84vw); aspect-ratio: 1000 / 1212; transform-origin: 0 0; }
-/* One drop shadow for the whole stack, so it does not double up while two frames cross-fade. */
-.mshow-flip { position: absolute; inset: 0; transform-origin: 50% 50%; filter: drop-shadow(0 30px 44px rgba(4, 8, 20, 0.6)); }
+/* The hoodie's shadow is a soft shape drawn once inside the hoodie's layer. A filter: drop-shadow on the
+   moving stack was redrawn every frame and dropped about a third of the frames on a mid-range phone. */
+.mshow-flip { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mshow-shadow { position: absolute; left: 4%; right: 4%; top: 16%; bottom: -5%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(4, 8, 20, 0.62), rgba(4, 8, 20, 0.34) 52%, rgba(4, 8, 20, 0) 100%); }
 .mshow-face { position: absolute; inset: 0; }
 .mshow-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* The turn is a scroll-scrubbed image sequence on a canvas between the real back and front
@@ -1742,7 +1743,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mshow { height: 940svh; }
+  html.motion .mshow { height: 780svh; }
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
   html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
   html.motion .mshow-seq, html.motion .mshow-front { display: block; opacity: 0; }
@@ -1763,7 +1764,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
-  html.motion .mshow { height: 940svh; }
+  html.motion .mshow { height: 780svh; }
   html.motion .mshow-cam { width: min(78vw, 40svh); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
