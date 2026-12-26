@@ -11,7 +11,8 @@ import { merch, merchCallouts } from "@/content/merch";
  *      upright and lands beside "Wear the night the club was born" (after @edgedotdesign's
  *      parallax reference). Star layers behind move at different speeds.
  *   2. The hoodie grows and the camera moves to the star map; a box points at it.
- *   3. Zoom out, the hoodie turns round to the front, zoom to the emblem over the heart; box.
+ *   3. Zoom out, the hoodie turns round to the front (a quick image sequence), zoom to the
+ *      emblem over the heart; box.
  *   4. Zoom to the fleece; box about 360+ GSM.
  *   5. Zoom out to the whole hoodie; box points at the dropped shoulder.
  *   6. The hoodie shrinks away and the page carries on (size chart and the rest).
@@ -19,24 +20,25 @@ import { merch, merchCallouts } from "@/content/merch";
  * section is a still picture with the four details as cards (see globals.css).
  */
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
 const TOTAL = 8.4; // screens of scrolling while the stage is pinned
-const DEPTH = 0.15; // the hoodie's thickness during the turn, as a fraction of its width
 
 /**
- * The turn is 3D (Mahmud, 27 Dec 2026: "make it 3d which seems realistic"). Between the back and
- * the front pictures sit thin layers cut to the hoodie's own outline, spread through its
- * thickness, so it shows volume while it turns instead of a flat card. Layers nearer the middle
- * are darker, each side dims as it turns away from the light, and the hoodie dips slightly in
- * size at the edge-on moment. The layers use only the outline the two pictures share
- * (hoodie-core-mask.png), so none peeks out behind a face.
+ * The turn from back to front is a short image sequence (Mahmud, 27 Dec 2026, after the code-built
+ * 3D turn was rejected): the real back and front pictures with three in-between angles made with
+ * Gemini (back three-quarter, side, front three-quarter), cut out and lined up on the prints and
+ * the hem. Scrolling steps through them, the newer frame on top.
  */
-const SLICES = Array.from({ length: 41 }, (_, i) => -0.5 + (i + 0.5) / 41);
-const sliceColour = (z: number) => {
-  const d = 1 - Math.abs(z) * 2; // 1 in the middle, 0 at the faces
-  const mix = (a: number, b: number) => Math.round(a + (b - a) * d);
-  return `rgb(${mix(200, 150)}, ${mix(180, 131)}, ${mix(152, 104)})`;
-};
+const TURN = ["hoodie-turn-1", "hoodie-turn-2", "hoodie-turn-3"];
+const STEPS = TURN.length + 1; // gaps between the five frames
+/**
+ * Opacity of frame i when the turn is at p (0 = back, STEPS = front). Like a flip-book: the next
+ * frame fades in quickly over the middle of each step, then the one beneath it drops away. Long
+ * cross-fades left a dark ghost of the outgoing frame and its shadow.
+ */
+const frameOpacity = (i: number, p: number) =>
+  p >= i - 1 && p <= i ? clamp((p - i + 1 - 0.4) / 0.2) : p > i && p <= i + 1 ? clamp(1 - (p - i - 0.6) / 0.1) : 0;
 
 type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; flip: number; o?: number };
 
@@ -53,7 +55,7 @@ function keys(phone: boolean): Key[] {
     { t: 2.4, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
     { t: 3.0, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
     { t: 3.5, a: C, to: look, s: 1, rz: 0, flip: 0 },
-    { t: 3.68, a: C, to: look, s: 1, rz: 0, flip: 1 }, // the turn: about half the scroll of the other moves
+    { t: 3.72, a: C, to: look, s: 1, rz: 0, flip: 1 }, // the turn: about a third of the scroll of the other moves
     { t: 4.5, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
     { t: 5.1, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
     { t: 5.7, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0, flip: 1 },
@@ -73,7 +75,6 @@ const WINDOWS: Record<string, [number, number, number, number]> = {
   fit: [6.9, 7.2, 7.5, 7.8],
 };
 
-const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const ramp = (t: number, [a, b, c, d]: [number, number, number, number]) =>
   t <= a || t >= d ? 0 : t < b ? ease((t - a) / (b - a)) : t <= c ? 1 : 1 - ease((t - c) / (d - c));
@@ -84,7 +85,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
   const cam = useRef<HTMLDivElement>(null);
   const flip = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const shades = useRef<(HTMLElement | null)[]>([]);
+  const faces = useRef<(HTMLDivElement | null)[]>([]);
   const boxes = useRef<(HTMLLIElement | null)[]>([]);
   const lines = useRef<(SVGGElement | null)[]>([]);
 
@@ -101,6 +102,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       if (!motionOn()) {
         el.removeAttribute("data-ready");
         hero?.style.setProperty("--h", "0");
+        faces.current.forEach((fc) => fc && (fc.style.opacity = ""));
         return;
       }
       el.setAttribute("data-ready", "");
@@ -121,12 +123,9 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const dx = mix(A.dx, B.dx), dy = mix(A.dy, B.dy), s = mix(A.s, B.s);
       cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
       cm.style.opacity = mix(A.o, B.o).toFixed(3);
-      const turn = mix(A.flip, B.flip) * Math.PI; // 0 = back facing us, pi = front facing us
-      const dip = 1 - 0.07 * Math.sin(turn);
-      fl.style.setProperty("--t", `${(W * DEPTH).toFixed(1)}px`);
-      fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg) rotateY(${((turn * 180) / Math.PI).toFixed(2)}deg) scale(${dip.toFixed(4)})`;
-      const away = (1 - Math.abs(Math.cos(turn))) * 0.6; // how far each face has turned from the light
-      shades.current.forEach((sh) => sh && (sh.style.opacity = away.toFixed(3)));
+      fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg)`;
+      const p = mix(A.flip, B.flip) * STEPS; // 0 = back facing us, STEPS = front facing us
+      faces.current.forEach((fc, n) => fc && (fc.style.opacity = frameOpacity(n, p).toFixed(3)));
 
       const oc = ramp(t, WINDOWS.copy);
       cp.style.opacity = oc.toFixed(3);
@@ -192,24 +191,20 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
           <p className="mshow-lead">The star map on the back is the sky above Notre Dame College on {merch.date}. Keep scrolling to see every detail.</p>
         </div>
         <div ref={cam} className="mshow-cam" aria-hidden="true">
-          <div
-            ref={flip}
-            className="mshow-flip"
-            style={{ ["--mb" as string]: `url("${bp}/merch/hoodie-back-500.webp")`, ["--mf" as string]: `url("${bp}/merch/hoodie-front-520.webp")`, ["--mc" as string]: `url("${bp}/merch/hoodie-core-mask.png")` }}
-          >
-            <div className="mshow-face mshow-back">
+          <div ref={flip} className="mshow-flip">
+            <div className="mshow-face mshow-back" ref={(d) => { faces.current[0] = d; }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={980} height={883} decoding="async" />
-              <i className="mshow-shade mb" ref={(el) => { shades.current[0] = el; }} />
             </div>
-            {SLICES.map((z) => (
-              <i key={z} className="mshow-slice" style={{ ["--z" as string]: z.toFixed(3), background: sliceColour(z) }} />
+            {TURN.map((name, n) => (
+              <div key={name} className="mshow-face mshow-turn" ref={(d) => { faces.current[n + 1] = d; }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${bp}/merch/${name}.webp`} alt="" width={800} height={970} decoding="async" />
+              </div>
             ))}
-
-            <div className="mshow-face mshow-front">
+            <div className="mshow-face mshow-front" ref={(d) => { faces.current[STEPS] = d; }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={1000} height={1212} decoding="async" />
-              <i className="mshow-shade mf" ref={(el) => { shades.current[1] = el; }} />
             </div>
           </div>
         </div>
