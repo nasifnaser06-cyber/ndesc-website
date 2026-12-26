@@ -1706,45 +1706,72 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 @keyframes mpop { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
 @keyframes mcue { 0%, 100% { transform: none; } 50% { transform: translateY(6px); } }
 
-/* 2. The story: the hoodie stays put while steps scroll past. Back to front is a turn (rotateY
-   through 90deg: the leaving side turns away, then the new side turns in); close-ups pop out of
-   the front in a round loupe with a line drawn from the spot they show. */
-.mstory { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s7); width: min(var(--wrap), 100% - 2 * var(--s5)); margin-inline: auto; }
-.mstory-stage { position: sticky; top: 4.5rem; height: calc(100svh - 11rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); }
-.mstory-box { position: relative; width: min(100%, calc((100svh - 14rem) * 0.825)); aspect-ratio: 1000 / 1212; perspective: 1400px; }
-.mframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: rotateY(90deg) scale(0.92); backface-visibility: hidden; filter: drop-shadow(0 26px 40px rgba(4, 8, 20, 0.55)); transition: transform 0.42s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.2s ease 0.22s; }
-.mframe.on { opacity: 1; transform: none; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, opacity 0.2s ease 0.4s; }
-.mframe-back { transform-origin: 50% 50%; }
-.mstory-box[data-zoomed] .mframe.on { opacity: 0.72; transform: scale(0.96); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-.mloupe { position: absolute; inset: 0; pointer-events: none; }
-.mloupe-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.mloupe-line path { fill: none; stroke: var(--m-sand); stroke-width: 0.45; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.25s ease; }
-.mloupe-line circle { fill: var(--m-sand); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 0.2s ease; }
-.mloupe img { position: absolute; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--m-sand-light); background: var(--m-sand); box-shadow: 0 18px 40px rgba(4, 8, 20, 0.55); opacity: 0; transform: scale(0.3); transition: transform 0.25s ease, opacity 0.2s ease; }
-.mloupe.on .mloupe-line circle { transform: scale(1); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s; }
-.mloupe.on .mloupe-line path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.3s; }
-.mloupe.on img { opacity: 1; transform: none; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s, opacity 0.25s ease 0.6s; }
-.mstory-box { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.mstory-nav { display: flex; align-items: center; gap: var(--s2); }
-.mstory-arrow { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.4); background: transparent; color: var(--m-white); cursor: pointer; transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease-out; }
-.mstory-arrow:hover:not(:disabled) { background: rgba(217, 195, 171, 0.12); }
-.mstory-arrow:active:not(:disabled) { transform: scale(0.92); }
-.mstory-arrow:disabled { opacity: 0.3; cursor: default; }
-.mstory-arrow:focus-visible, .mstory-dots button:focus-visible { outline: 3px solid var(--m-sand-light); outline-offset: 2px; }
-.mstory-dots { display: flex; }
-.mstory-dots button { display: grid; place-items: center; min-width: 22px; height: 40px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
-.mstory-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
-.mstory-dots button.on span { width: 26px; background: var(--m-sand); }
-.mstory-steps { list-style: none; margin: 0; padding: 18vh 0 30vh; }
-.mstory-step { min-height: 78svh; display: flex; align-items: center; }
-.mstory-card { width: 100%; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-/* Dimming waits for the motion class, so without JavaScript every card stays readable. */
-html.motion .mstory-card { opacity: 0.3; transform: translateY(24px) scale(0.97); }
-html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
-.mstory-card h3 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--m-white); }
-.mstory-card p { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
-.mstory-card p.merch-kicker { font-size: 0.8125rem; }
-.mstory-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.875rem !important; }
+/* 2. The scroll show (preview, 27 Dec 2026): opening drift, hoodie rise with parallax star layers,
+   then the same hoodie zooms to each detail with a box pointing at it, then shrinks away.
+   MerchShow.tsx works out every frame from the scroll position (so it reverses on scroll up) and
+   writes transforms and opacity; these rules only lay things out. The pinned version needs the
+   site's `motion` class and no reduced-motion setting; otherwise it is a still picture with cards. */
+.mhero { transform-origin: 50% 30%; } /* drift and fade set directly by MerchShow (no inherited CSS variables) */
+.mrise-layer { position: absolute; left: 0; right: 0; top: -10%; width: 100%; height: 135%; pointer-events: none; }
+.mrise-near { opacity: 0.9; }
+.mrise-map path { fill: none; stroke: #d9c3ab; stroke-width: 7; stroke-linecap: round; opacity: 0.13; }
+
+/* Still version (no JavaScript, or reduced motion): hoodie back, landing text, the four details as cards. */
+.mshow { position: relative; }
+.mshow-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: var(--s5); padding: var(--s7) var(--s5); }
+.mshow-copy { position: relative; display: flex; flex-direction: column; gap: var(--s3); max-width: 34rem; text-align: center; align-items: center; }
+.mshow-title { font-size: clamp(1.75rem, 4.4vw, 3.25rem); line-height: 1.04; }
+.mshow-lead { margin: 0; max-width: 34ch; font-size: 1.0625rem; line-height: 1.6; color: var(--starlight); }
+.mshow-cam { position: relative; width: min(30rem, 84vw); aspect-ratio: 1000 / 1212; transform-origin: 0 0; }
+/* The hoodie's shadow is a soft shape drawn once inside the hoodie's layer. A filter: drop-shadow on the
+   moving stack was redrawn every frame and dropped about a third of the frames on a mid-range phone. */
+.mshow-flip { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mshow-shadow { position: absolute; left: 4%; right: 4%; top: 16%; bottom: -5%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(4, 8, 20, 0.62), rgba(4, 8, 20, 0.34) 52%, rgba(4, 8, 20, 0) 100%); }
+.mshow-face { position: absolute; inset: 0; }
+.mshow-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* The turn is a scroll-scrubbed image sequence on a canvas between the real back and front
+   pictures. Without the show only the back is drawn. */
+.mshow-seq { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.mshow-front { display: none; }
+.mshow-lines { display: none; }
+.mshow-callouts { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); width: min(var(--wrap), 100%); }
+.mshow-box { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s5); border-radius: 18px; background: #1c2847; border: 1px solid var(--line); }
+.mshow-box h3 { margin: 0; font-size: clamp(1.375rem, 2.4vw, 1.875rem); line-height: 1.1; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--m-white); }
+.mshow-box p { margin: 0; font-size: 1rem; line-height: 1.55; }
+.mshow-box p.merch-kicker { font-size: 0.8125rem; }
+.mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .mshow { height: 780svh; }
+  html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
+  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
+  html.motion .mshow-seq, html.motion .mshow-front { display: block; opacity: 0; }
+  html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
+  html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
+  html.motion .mshow-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+  html.motion .mshow-lines line { stroke-linecap: round; }
+  html.motion .mshow-lines line.under { stroke: #0c1326; stroke-width: 5; opacity: 0.75; }
+  html.motion .mshow-lines line.top { stroke: #ffffff; stroke-width: 2; }
+  html.motion .mshow-lines .ring { fill: none; }
+  html.motion .mshow-lines .ring.under { stroke: #0c1326; stroke-width: 5.5; opacity: 0.75; }
+  html.motion .mshow-lines .ring.top { stroke: #ffffff; stroke-width: 2.5; stroke-dasharray: 9 7; }
+  html.motion .mshow-lines .dot.under { fill: #0c1326; opacity: 0.8; }
+  html.motion .mshow-lines .dot.top { fill: #ffffff; }
+  html.motion .mshow-copy, html.motion .mshow-box { position: absolute; z-index: 3; left: max(5vw, (100vw - var(--wrap)) / 2); top: 50%; width: min(26rem, 34vw); margin-top: -7rem; opacity: 0; text-align: left; align-items: flex-start; }
+  html.motion .mshow-callouts { position: static; display: block; width: auto; }
+  html.motion .mshow-box { visibility: hidden; background: rgba(28, 40, 71, 0.9); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
+  html.motion .mshow { height: 780svh; }
+  html.motion .mshow-cam { width: min(78vw, 40svh); }
+  html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
+  html.motion .mshow-copy { text-align: center; align-items: center; }
+  html.motion .mshow-box { padding: var(--s4); }
+  html.motion .mshow-box h3 { font-size: 1.375rem; }
+  html.motion .mshow-box p { font-size: 0.9375rem; }
+}
 
 /* 3. Pre-order bar with sizes: fixed at the bottom, slides up once the map has drawn. */
 .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(16, 23, 42, 0.86); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); border-top: 1px solid rgba(217, 195, 171, 0.25); padding-bottom: env(safe-area-inset-bottom); }
