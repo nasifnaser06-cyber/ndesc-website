@@ -67,7 +67,6 @@ export default async function Merch() {
           <span>{merch.coords}</span>
           <span>{merch.date}</span>
         </p>
-        <p className="merch-kicker mhero-k">{merch.kicker}</p>
         <h1 id="h-merch" className="merch-title mhero-t">
           <span>Exclusive</span> Hoodie
         </h1>
