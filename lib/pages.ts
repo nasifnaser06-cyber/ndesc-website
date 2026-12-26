@@ -7,7 +7,7 @@ export function sitePages(): string[] {
   return [
     "", "about", "executives", "panel", "ness", "ness/photosphere", "ness/register",
     "events", "resources", "gallery", "join", "contact",
-    "explore", "factsfriday", "olympiad-teams", "publications",
+    "explore", "factsfriday", "olympiad-teams", "publications", "merch",
     ...events.map((e) => `events/${e.slug}`),
     ...factsFriday.map((f) => `factsfriday/${f.slug}`),
     ...olympiadTeams.map((t) => `olympiad-teams/${t.slug}`),
