@@ -17,8 +17,16 @@ const RATIO = 1212 / 1000; // height / width of the front picture; the stage box
 const LOUPE = 46; // loupe diameter, % of the box width
 const N = merch.steps.length;
 
-/** How far down the screen a step's card counts as the current one. */
-const lineFor = (phone: boolean) => (phone ? 0.68 : 0.55);
+/**
+ * Phones (Mahmud, 26 Dec 2026): the hoodie keeps the top 2/5 of the screen; the text cards rise
+ * from the bottom of the screen and slide away under the hoodie. A card becomes current once its
+ * top passes halfway up the screen, and a swipe brings the card's top to just under the hoodie.
+ * Wider screens: a card is current while it crosses a line 55% down, and a swipe centres it there.
+ */
+const isPhone = () => window.matchMedia("(max-width: 900px)").matches;
+const PHONE_LINE = 0.5;
+const PHONE_CARD_TOP = 0.44;
+const WIDE_LINE = 0.55;
 
 export default function MerchStory() {
   const [active, setActive] = useState(0);
@@ -28,8 +36,7 @@ export default function MerchStory() {
 
   useEffect(() => {
     const cards = steps.current.map((li) => li?.querySelector(".mstory-card")).filter(Boolean) as HTMLElement[];
-    const phone = window.matchMedia("(max-width: 900px)").matches;
-    const line = lineFor(phone);
+    const line = isPhone() ? PHONE_LINE : WIDE_LINE;
     const io = new IntersectionObserver(
       (entries) => {
         if (Date.now() < lockUntil.current) return; // a swipe is moving the page; it already set the step
@@ -49,10 +56,11 @@ export default function MerchStory() {
     setActive(next);
     const card = steps.current[next]?.querySelector(".mstory-card") as HTMLElement | null;
     if (!card) return;
-    const phone = window.matchMedia("(max-width: 900px)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const r = card.getBoundingClientRect();
-    const top = window.scrollY + r.top + r.height / 2 - window.innerHeight * lineFor(phone);
+    const top = isPhone()
+      ? window.scrollY + r.top - window.innerHeight * PHONE_CARD_TOP
+      : window.scrollY + r.top + r.height / 2 - window.innerHeight * WIDE_LINE;
     lockUntil.current = Date.now() + (reduce ? 150 : 900);
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }, []);
