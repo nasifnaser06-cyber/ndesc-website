@@ -1671,6 +1671,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero { min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding-block: var(--s4) 6rem; }
 .mhero-map { position: relative; width: min(26rem, 74vw, 38svh); aspect-ratio: 1; margin-bottom: var(--s2); }
 .mmap, .mmap-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The artwork carries a 29px margin round the 1402 box so the ring's bottom edge isn't clipped. */
+.mmap-art { inset: auto; left: -2.07%; top: -2.07%; width: 104.14%; height: 104.14%; }
 .mmap { overflow: visible; opacity: 0; }
 .mmap-ring, .mmap-lines path { fill: none; stroke: var(--m-sand); stroke-linecap: round; stroke-linejoin: round; }
 .mmap-ring { stroke-width: 15; }
@@ -1682,7 +1684,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-date { margin: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; color: var(--m-sand); }
 .mhero-k { margin-top: var(--s4); }
 .mhero-lead { margin: 0; max-width: 34ch; color: var(--starlight); font-size: 1.0625rem; line-height: 1.55; }
-.mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
+.mhero-tags { margin: var(--s3) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
 .mhero-cue:hover { color: var(--m-sand); }
 
@@ -1758,9 +1760,7 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
 .mbar-price span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); }
 .mbar-go { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mbar { animation: mbar-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both; }
 }
-@keyframes mbar-in { from { transform: translateY(110%); } to { transform: none; } }
 .mbar { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
 .mbar.is-away { transform: translateY(110%); opacity: 0; pointer-events: none; animation: none; }
 @keyframes mpress { 0% { transform: scale(0.9); } 100% { transform: none; } }
