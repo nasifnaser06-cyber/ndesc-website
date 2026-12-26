@@ -38,7 +38,6 @@ function Sparkle({ className, size }: { className: string; size: number }) {
 
 export default async function Merch() {
   const lang: Locale = "en";
-  const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   return (
     <>
@@ -63,9 +62,6 @@ export default async function Merch() {
               ))}
             </g>
           </svg>
-          {/* The real artwork, faded in once the drawing ends so the result matches the print exactly. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="mmap-art" src={`${bp}/merch/star-map-sand-1100.webp`} alt="" width={1100} height={1100} fetchPriority="high" />
         </div>
         <p className="mhero-date">
           <span>{merch.coords}</span>
