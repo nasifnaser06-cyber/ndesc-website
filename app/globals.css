@@ -1634,8 +1634,9 @@ body:has(.merch-bg) { background: transparent; }
 body:has(.merch-bg) main,
 body:has(.merch-bg) .site-footer {
   --m-sand: #d9c3ab; --m-sand-light: #ece0cf; --m-ink: #151e35; --m-raised: rgba(28, 40, 71, 0.72);
-  --starlight: #f1e9de; /* body text on navy */
-  --haze: #c2b6a6; /* muted text on navy, 8.6:1 */
+  --m-white: #ffffff; /* headings: white and beige together (Mahmud, 26 Dec 2026) */
+  --starlight: #eef1f6; /* body text on navy */
+  --haze: #c3cad6; /* muted text on navy, 9.6:1 */
   --sprout: #d9c3ab; /* links, focus */
   --sprout-light: #ece0cf;
   --line: rgba(217, 195, 171, 0.22);
@@ -1647,12 +1648,12 @@ body:has(.merch-bg) main { font-family: "Montserrat", system-ui, sans-serif; fon
 body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 
 .merch-kicker { margin: 0; color: var(--m-sand); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.merch-h2 { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.12; color: var(--m-sand); }
+.merch-h2 { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.12; color: var(--m-white); }
 .merch-muted { color: var(--haze); }
 .merch-title { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; color: var(--m-sand); font-size: clamp(3.25rem, 8vw, 5rem); line-height: 0.92; letter-spacing: 0.01em; }
-.merch-title span { display: block; font-size: 0.36em; letter-spacing: 0.06em; color: var(--starlight); margin-bottom: 0.18em; }
+.merch-title span { display: block; font-size: 0.36em; letter-spacing: 0.06em; color: var(--m-white); margin-bottom: 0.18em; }
 .merch-tag { background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 1rem; }
-.merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--starlight); }
+.merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--m-white); }
 .merch-btn { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-inline: var(--s6); }
 .merch-btn:hover { background: var(--m-sand-light); border-color: var(--m-sand-light); color: var(--m-ink); }
 .merch-sparkle { position: absolute; fill: var(--m-sand, #d9c3ab); }
@@ -1729,14 +1730,14 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mloupe.on img { opacity: 1; transform: none; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s, opacity 0.25s ease 0.6s; }
 .mstory-box { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .mstory-nav { display: flex; align-items: center; gap: var(--s2); }
-.mstory-arrow { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(217, 195, 171, 0.5); background: transparent; color: var(--m-sand); cursor: pointer; transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease-out; }
+.mstory-arrow { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.4); background: transparent; color: var(--m-white); cursor: pointer; transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease-out; }
 .mstory-arrow:hover:not(:disabled) { background: rgba(217, 195, 171, 0.12); }
 .mstory-arrow:active:not(:disabled) { transform: scale(0.92); }
 .mstory-arrow:disabled { opacity: 0.3; cursor: default; }
 .mstory-arrow:focus-visible, .mstory-dots button:focus-visible { outline: 3px solid var(--m-sand-light); outline-offset: 2px; }
 .mstory-dots { display: flex; }
 .mstory-dots button { display: grid; place-items: center; min-width: 22px; height: 40px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
-.mstory-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(217, 195, 171, 0.3); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
+.mstory-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
 .mstory-dots button.on span { width: 26px; background: var(--m-sand); }
 .mstory-steps { list-style: none; margin: 0; padding: 18vh 0 30vh; }
 .mstory-step { min-height: 78svh; display: flex; align-items: center; }
@@ -1744,7 +1745,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 /* Dimming waits for the motion class, so without JavaScript every card stays readable. */
 html.motion .mstory-card { opacity: 0.3; transform: translateY(24px) scale(0.97); }
 html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
-.mstory-card h3 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--m-sand); }
+.mstory-card h3 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.125rem); line-height: 1.1; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--m-white); }
 .mstory-card p { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
 .mstory-card p.merch-kicker { font-size: 0.8125rem; }
 .mstory-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.875rem !important; }
@@ -1757,8 +1758,8 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
 .mbar-price span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--haze); }
 .mbar-pick { display: flex; align-items: center; justify-content: center; gap: var(--s4); flex-wrap: wrap; }
 .mbar-sizes { display: flex; gap: 6px; }
-.mbar-size { min-width: 48px; min-height: 44px; padding: 0 var(--s3); border-radius: 10px; border: 1.5px solid rgba(217, 195, 171, 0.5); background: transparent; color: var(--m-sand); font: 800 0.9375rem/1 "Montserrat", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease-out; }
-.mbar-size:hover { border-color: var(--m-sand); background: rgba(217, 195, 171, 0.1); }
+.mbar-size { min-width: 48px; min-height: 44px; padding: 0 var(--s3); border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.4); background: transparent; color: var(--m-white); font: 800 0.9375rem/1 "Montserrat", system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease-out; }
+.mbar-size:hover { border-color: var(--m-white); background: rgba(255, 255, 255, 0.08); }
 .mbar-size:active { transform: scale(0.94); }
 .mbar-size[aria-pressed="true"] { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); }
 .mbar-size:focus-visible { outline: 3px solid var(--m-sand-light); outline-offset: 2px; }
@@ -1769,12 +1770,14 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
   .mbar-size[aria-pressed="true"] { animation: mpress 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 }
 @keyframes mbar-in { from { transform: translateY(110%); } to { transform: none; } }
+.mbar { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+.mbar.is-away { transform: translateY(110%); opacity: 0; pointer-events: none; animation: none; }
 @keyframes mpress { 0% { transform: scale(0.9); } 100% { transform: none; } }
 
 /* 4. The rest: size chart, who can order, how to pre-order, last call. */
 .merch-section { padding-block: var(--s7); display: flex; flex-direction: column; gap: var(--s5); }
 .merch-price { margin: var(--s2) 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3); }
-.merch-price strong { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--m-sand); line-height: 1; }
+.merch-price strong { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--m-white); line-height: 1; }
 .merch-price span { color: var(--haze); font-size: 0.9375rem; }
 .merch-price-center { justify-content: center; }
 .merch-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--m-raised); }
@@ -1783,13 +1786,13 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
 .merch-table thead th { border-top: 0; background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; font-size: 1.0625rem; }
 .merch-table tbody th, .merch-table thead th:first-child { text-align: left; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; }
 .merch-table tbody th { color: var(--m-sand); }
-.merch-table td { font-size: 1.25rem; font-weight: 800; color: var(--starlight); }
+.merch-table td { font-size: 1.25rem; font-weight: 800; color: var(--m-white); }
 .merch-order { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
 .merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
 .merch-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
 .merch-who li { display: flex; flex-direction: column; gap: 2px; padding-left: var(--s4); border-left: 3px solid var(--m-sand); }
-.merch-who strong { color: var(--m-sand); font-weight: 800; }
+.merch-who strong { color: var(--m-white); font-weight: 800; }
 .merch-who span { color: var(--haze); }
 .merch-steps { margin: 0; padding: 0; list-style: none; counter-reset: mstep; display: flex; flex-direction: column; gap: var(--s4); }
 .merch-steps li { counter-increment: mstep; display: grid; grid-template-columns: 2rem 1fr; gap: var(--s3); align-items: start; }
@@ -1799,22 +1802,25 @@ html.motion .mstory-step.on .mstory-card { opacity: 1; transform: none; }
 .merch-cta .c2 { left: 13%; top: 34%; }
 .merch-follow { display: flex; flex-direction: column; align-items: center; gap: var(--s2); margin-top: var(--s3); }
 .merch-follow p { margin: 0; }
+.merch-follow .contact-link { color: var(--m-white); }
+.merch-follow .contact-link .contact-icon { color: var(--m-sand); }
 .merch-contact { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.875rem; }
 .merch-follow .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s5); }
 
 @media (max-width: 900px) {
-  /* The stage sits at the top of the screen; the step cards scroll up over its lower edge. */
-  .mstory { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* Phones (Mahmud, 26 Dec 2026): the hoodie keeps the top 2/5 of the screen on a solid band.
+     Text cards rise from the bottom of the screen and slide away underneath the hoodie, never
+     over it. The page backdrop goes flat here so the band blends in. */
+  .merch-bg { background: #151e35; }
+  .mstory { grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; }
   .mstory-stage, .mstory-steps { grid-area: 1 / 1; }
-  .mstory-stage { top: 0.25rem; height: 52svh; z-index: 1; gap: 0; }
-  .mstory-box { width: min(100%, calc((52svh - 3rem) * 0.825)); }
-  /* The steps column lies over the hoodie; let touches through to it (swipe, arrows, dots). */
-  .mstory-steps { position: relative; z-index: 2; padding: 54svh 0 34svh; pointer-events: none; }
-  .mstory-card { pointer-events: auto; }
-  html.motion .mstory-step:not(.on) .mstory-card { pointer-events: none; }
-  .mstory-step { min-height: 66svh; align-items: flex-start; }
+  .mstory-stage { top: 0; height: 40svh; z-index: 3; gap: 0; justify-content: flex-end; padding-bottom: 0.25rem; background: linear-gradient(#151e35 0 calc(100% - 1.25rem), rgba(21, 30, 53, 0)); }
+  .mstory-box { width: min(100% - 2rem, calc((40svh - 3.25rem) * 0.825)); }
+  .mstory-steps { position: relative; z-index: 1; padding: 44svh var(--s5) 12svh; }
+  .mstory-step { min-height: 56svh; align-items: flex-start; }
   .mstory-card { background: #1c2847; padding: var(--s5); width: 100%; }
-  html.motion .mstory-card { opacity: 0; } /* cards passing over the hoodie vanish */
+  html.motion .mstory-card { opacity: 0.5; transform: none; }
+  html.motion .mstory-step.on .mstory-card { opacity: 1; }
   /* Phones (Mahmud, 26 Dec 2026): half the height, no price or label; one row of sizes and the button. */
   .mbar-in { grid-template-columns: 1fr auto; gap: var(--s2); padding-block: 0.4rem; }
   .mbar-price { display: none; }
