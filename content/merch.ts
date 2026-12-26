@@ -94,6 +94,62 @@ export const merch = {
   ],
 };
 
+/**
+ * The scroll show (27 Dec 2026): after the hoodie rises and lands, the same hoodie zooms to each
+ * detail in turn and a box points at it. `anchor` is the spot on the hoodie as fractions of its
+ * box (the box has the front picture's shape, 1000 x 1212; the back picture sits inside it).
+ * `ring` circles the spot, as a fraction of the box width (0 for a plain dot).
+ */
+export type MerchCallout = {
+  key: string;
+  side: "back" | "front";
+  anchor: [number, number];
+  ring: number;
+  kicker: string;
+  title: string;
+  text: string;
+  note?: string;
+};
+export const merchCallouts: MerchCallout[] = [
+  {
+    key: "map",
+    side: "back",
+    anchor: [0.49, 0.47],
+    ring: 0.17,
+    kicker: "On the back",
+    title: "The sky on 28 October 1992",
+    text: "The exact star map of the sky above Notre Dame College on the day the club was founded.",
+    note: "23° 42′ 37″ N, 90° 24′ 27″ E",
+  },
+  {
+    key: "emblem",
+    side: "front",
+    anchor: [0.505, 0.45],
+    ring: 0.075,
+    kicker: "On the front",
+    title: "The club emblem",
+    text: "Printed in the club's navy, small and clean over the heart.",
+  },
+  {
+    key: "fleece",
+    side: "front",
+    anchor: [0.37, 0.62],
+    ring: 0,
+    kicker: "Heavyweight fleece",
+    title: "360+ GSM",
+    text: "Thick, soft and warm fleece, over 360 grams per square metre.",
+  },
+  {
+    key: "fit",
+    side: "front",
+    anchor: [0.19, 0.4],
+    ring: 0,
+    kicker: "The fit",
+    title: "Semi-boxy, drop shoulder",
+    text: "A relaxed, roomy body, with shoulder seams that sit low on the arm.",
+  },
+];
+
 /** The form link, with the size question filled in when a size is chosen. */
 export function merchFormLink(size?: string | null) {
   if (!size) return merch.formUrl;

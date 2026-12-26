@@ -5,8 +5,7 @@ import { site } from "@/content/site";
 import { merch, merchFormLink } from "@/content/merch";
 import { starMapLines, starMapRing, starMapSize } from "@/content/merchStarMap";
 import { ContactLink, ExternalLink } from "@/components/bits";
-import MerchStory from "@/components/MerchStory";
-import MerchRise from "@/components/MerchRise";
+import MerchShow from "@/components/MerchShow";
 import MerchBar from "@/components/MerchBar";
 
 // ndesc.com/merch: the NDESC Exclusive Hoodie pre-order page.
@@ -124,36 +123,15 @@ export default async function Merch() {
         </a>
       </div>
 
-      <MerchRise>
-        <div className="mrise-stage">
-          <StarLayer className="mrise-far" seed={7} count={170} r={[0.7, 1.4]} o={[0.2, 0.55]} />
-          <StarLayer className="mrise-mid" seed={28} count={60} r={[1.4, 2.4]} o={[0.45, 0.85]} />
-          <NearLayer />
-          <div className="wrap mrise-grid">
-            <div className="mrise-copy">
-              <p className="merch-kicker">The back print</p>
-              <h2 id="h-rise" className="merch-h2 mrise-title">Wear the night the club was born</h2>
-              <p className="mrise-lead">The star map on the back is the sky above Notre Dame College on {merch.date}. Keep scrolling to see every detail.</p>
-            </div>
-            <div className="mrise-hoodie">
-              <span className="mrise-glow" aria-hidden="true" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`${bp}/merch/hoodie-back-980.webp`}
-                srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`}
-                sizes="(min-width: 900px) 34rem, 80vw"
-                alt="Back of the hoodie with the large navy star map and the date 28 October 1992"
-                width={980}
-                height={883}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-      </MerchRise>
-
-      <MerchStory />
+      <MerchShow
+        layers={
+          <>
+            <StarLayer className="mrise-far" seed={7} count={170} r={[0.7, 1.4]} o={[0.2, 0.55]} />
+            <StarLayer className="mrise-mid" seed={28} count={60} r={[1.4, 2.4]} o={[0.45, 0.85]} />
+            <NearLayer />
+          </>
+        }
+      />
 
       <section id="sizes" className="wrap merch-section" aria-labelledby="h-sizes">
         <h2 id="h-sizes" className="merch-h2">Size chart</h2>
