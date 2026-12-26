@@ -1,37 +1,74 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { merch } from "@/content/merch";
 
 /**
  * The merch page's scroll story (option C, 26 Dec 2026): the hoodie sits still while the text
  * steps scroll past. It turns from back to front, then round close-ups pop out of the front
- * with a line drawn to the spot they show. Without JavaScript every step's text still reads in order.
+ * with a line drawn to the spot they show.
+ * The hoodie can also be swiped left and right, or stepped with the arrows and dots (Mahmud,
+ * 26 Dec 2026: on phones it looked like a carousel that would not slide). Swiping moves the
+ * page to that step's text, so scrolling and swiping always agree.
+ * Without JavaScript every step's text still reads in order.
  */
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const RATIO = 1212 / 1000; // height / width of the front picture; the stage box uses the same shape
 const LOUPE = 46; // loupe diameter, % of the box width
+const N = merch.steps.length;
+
+/** How far down the screen a step's card counts as the current one. */
+const lineFor = (phone: boolean) => (phone ? 0.68 : 0.55);
 
 export default function MerchStory() {
   const [active, setActive] = useState(0);
   const steps = useRef<(HTMLLIElement | null)[]>([]);
+  const lockUntil = useRef(0);
+  const touch = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    // Watch each step's text card. On phones the card is active while it crosses a line about
-    // 68% down the screen, just below the hoodie; on wider screens a line about 55% down.
     const cards = steps.current.map((li) => li?.querySelector(".mstory-card")).filter(Boolean) as HTMLElement[];
     const phone = window.matchMedia("(max-width: 900px)").matches;
+    const line = lineFor(phone);
     const io = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < lockUntil.current) return; // a swipe is moving the page; it already set the step
         for (const e of entries) {
           if (e.isIntersecting) setActive(Number((e.target.parentElement as HTMLElement).dataset.i));
         }
       },
-      { rootMargin: phone ? "-68% 0px -31% 0px" : "-55% 0px -44% 0px" },
+      { rootMargin: `-${Math.round(line * 100)}% 0px -${Math.round((1 - line) * 100) - 1}% 0px` },
     );
     cards.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  /** Show step i and bring its text card to the reading line. */
+  const goTo = useCallback((i: number) => {
+    const next = Math.max(0, Math.min(N - 1, i));
+    setActive(next);
+    const card = steps.current[next]?.querySelector(".mstory-card") as HTMLElement | null;
+    if (!card) return;
+    const phone = window.matchMedia("(max-width: 900px)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const r = card.getBoundingClientRect();
+    const top = window.scrollY + r.top + r.height / 2 - window.innerHeight * lineFor(phone);
+    lockUntil.current = Date.now() + (reduce ? 150 : 900);
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  }, []);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x, dy = t.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(active + (dx < 0 ? 1 : -1));
+  };
 
   const step = merch.steps[active];
   const zoom = step.zoom;
@@ -40,8 +77,8 @@ export default function MerchStory() {
     <div className="mstory" id="story" role="region" aria-labelledby="h-story">
       <h2 id="h-story" className="visually-hidden">The hoodie, up close</h2>
 
-      <div className="mstory-stage" aria-hidden="true">
-        <div className="mstory-box" data-zoomed={zoom ? "true" : undefined}>
+      <div className="mstory-stage">
+        <div className="mstory-box" data-zoomed={zoom ? "true" : undefined} aria-hidden="true" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={`mframe mframe-back${step.frame === "back" ? " on" : ""}`}
@@ -51,6 +88,7 @@ export default function MerchStory() {
             alt=""
             width={980}
             height={883}
+            draggable={false}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -61,6 +99,7 @@ export default function MerchStory() {
             alt=""
             width={1000}
             height={1212}
+            draggable={false}
           />
           {(Object.keys(merch.zooms) as (keyof typeof merch.zooms)[]).map((key) => {
             const z = merch.zooms[key];
@@ -83,16 +122,34 @@ export default function MerchStory() {
                   height={480}
                   loading="lazy"
                   decoding="async"
+                  draggable={false}
                   style={{ left: `${lx - r}%`, top: `${(ly - r) / RATIO}%`, width: `${LOUPE}%` }}
                 />
               </div>
             );
           })}
         </div>
-        <div className="mstory-dots">
-          {merch.steps.map((s, i) => (
-            <span key={s.title} className={i === active ? "on" : undefined} />
-          ))}
+        <div className="mstory-nav">
+          <button type="button" className="mstory-arrow" aria-label="Previous view" onClick={() => goTo(active - 1)} disabled={active === 0}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <div className="mstory-dots">
+            {merch.steps.map((s, i) => (
+              <button
+                type="button"
+                key={s.title}
+                className={i === active ? "on" : undefined}
+                aria-label={`Show ${s.kicker.toLowerCase()}: ${s.title}`}
+                aria-current={i === active ? "step" : undefined}
+                onClick={() => goTo(i)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+          <button type="button" className="mstory-arrow" aria-label="Next view" onClick={() => goTo(active + 1)} disabled={active === N - 1}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
         </div>
       </div>
 

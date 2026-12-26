@@ -148,11 +148,11 @@ export default async function Merch() {
           <h2 id="h-cta" className="merch-h2">Limited stock. Get yours first.</h2>
           <p className="merch-price merch-price-center">
             <strong>{merch.price}</strong>
-            <span>{merch.priceNote}</span>
           </p>
           <ExternalLink className="btn merch-btn" href={merchFormLink()} lang={lang}>Pre-order now</ExternalLink>
           <div className="merch-follow">
-            <p className="merch-muted">Questions? Message us at ndesc.official.</p>
+            <p className="merch-muted">Questions?</p>
+            <p className="merch-contact">Contact us</p>
             <ul className="contact-links">
               <li><ContactLink kind="facebook" value={site.social.facebook} lang={lang} /></li>
               <li><ContactLink kind="instagram" value={site.social.instagram} lang={lang} /></li>
