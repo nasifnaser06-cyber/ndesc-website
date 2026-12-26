@@ -29,15 +29,11 @@ const TOTAL = 8.4; // screens of scrolling while the stage is pinned
  * scroll position, like Apple's product pages (Mahmud, 27 Dec 2026). The frames come from a Gemini
  * turntable video that starts on the real back picture: back to side from one part of the clip,
  * side to front from a later part (mirrored, because the model wobbled in between), cut out and
- * lined up. The real back and front pictures sit at the two ends; the front takes over in the last
- * frame step, so the emblem and hood land on the real ones.
+ * lined up by image registration on the real back. The real back and front pictures sit at the two
+ * ends and swap in instantly (no see-through blends).
  */
 const SEQ = 36;
 const seqSrc = (i: number) => `${bp}/merch/turn/t-${String(i).padStart(2, "0")}.webp`;
-const smooth = (a: number, b: number, x: number) => {
-  const v = clamp((x - a) / (b - a));
-  return v * v * (3 - 2 * v);
-};
 
 type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; flip: number; o?: number };
 
@@ -166,8 +162,9 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         const f = p * (SEQ - 1);
         const ok = p > 0 && p < 1 && drawFrame(cv, f, W);
         if (ok) {
-          bf.style.opacity = (1 - smooth(0, 1, f)).toFixed(3); // the first video frame takes over from the real back
-          ff.style.opacity = smooth(SEQ - 1.5, SEQ - 1.1, f).toFixed(3); // the real front takes the last step (a slow blend left a grey ghost of its taller hood)
+          // Instant swaps at the two ends: a blend that the reader could stop on showed two hoodies at once.
+          bf.style.opacity = f < 0.5 ? "1" : "0";
+          ff.style.opacity = f >= SEQ - 1.5 ? "1" : "0";
           cv.style.opacity = "1";
         } else {
           // Not turning, or the frames haven't loaded yet: show the real picture for this side.
