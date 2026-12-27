@@ -1686,6 +1686,20 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
 .mhero-cue:hover { color: var(--m-sand); }
+/* Desktop (Mahmud, 27 Dec 2026): star map on the left, words on the right, so the wide screen
+   is not empty either side of a narrow centred column. Phones keep the centred stack. */
+@media (min-width: 901px) {
+  .mhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; align-content: center; column-gap: clamp(3rem, 6vw, 6rem); row-gap: var(--s3); text-align: left; justify-items: start; max-width: 72rem; margin-inline: auto; }
+  .mhero > .mhero-map { grid-column: 1; grid-row: 1 / span 6; justify-self: end; align-self: center; width: min(28rem, 34vw, 58svh); margin: 0; }
+  .mhero > :not(.mhero-map) { grid-column: 2; }
+  .mhero-date { flex-direction: row; flex-wrap: wrap; column-gap: var(--s3); }
+  .mhero-date span + span::before { content: ""; display: inline-block; width: 1.5rem; height: 1px; margin-right: var(--s3); vertical-align: middle; background: currentColor; opacity: 0.6; }
+  .mhero-t { margin-top: var(--s2); }
+  .mhero-lead { max-width: 30rem; text-wrap: pretty; }
+  .mhero-tags { justify-content: flex-start; }
+  .mhero-cue { align-items: flex-start; margin-top: var(--s3); }
+  .mhero { transform-origin: 30% 40%; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html.motion .mmap-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
