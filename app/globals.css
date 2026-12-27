@@ -1681,8 +1681,9 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-map .s4 { right: -3%; bottom: 3%; }
 .mhero-date { margin: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; color: var(--m-sand); }
 .mhero-t { margin-top: var(--s4); }
-.mhero-lead { margin: 0; max-width: 34ch; color: var(--starlight); font-size: 1.0625rem; line-height: 1.55; }
-.mhero-tags { margin: var(--s3) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
+.mhero-lead { margin: 0; max-width: min(52ch, 100%); color: var(--starlight); font-size: clamp(0.75rem, 3.3vw, 1rem); line-height: 1.55; text-wrap: balance; } /* two lines (Mahmud, 27 Dec 2026) */
+.mhero-price { margin: var(--s3) 0 0; font-size: clamp(1.75rem, 3.4vw, 2.25rem); font-weight: 800; line-height: 1; color: var(--m-white); font-variant-numeric: tabular-nums; }
+.mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
 .mhero-cue:hover { color: var(--m-sand); }
 
@@ -1690,11 +1691,12 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   html.motion .mmap-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 1.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; transform-origin: 50% 50%; transform: rotate(-90deg); }
   html.motion .mmap-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mmap-draw 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0.3s) forwards; }
   html.motion .mhero-map { animation: mmap-settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  html.motion :is(.mhero-date, .mhero-k, .mhero-t, .mhero-lead, .mhero-tags, .mhero-cue) { opacity: 0; animation: mrise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  html.motion :is(.mhero-date, .mhero-k, .mhero-t, .mhero-lead, .mhero-price, .mhero-tags, .mhero-cue) { opacity: 0; animation: mrise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   html.motion .mhero-date { animation-delay: 1.5s; }
   html.motion .mhero-k { animation-delay: 1.2s; }
   html.motion .mhero-t { animation-delay: 1.32s; }
   html.motion .mhero-lead { animation-delay: 1.5s; }
+  html.motion .mhero-price { animation-delay: 1.6s; }
   html.motion .mhero-tags { animation-delay: 1.68s; }
   html.motion .mhero-cue { animation-delay: 2.4s; }
   html.motion .mhero-cue svg { animation: mcue 1.8s ease-in-out 3.2s infinite; }

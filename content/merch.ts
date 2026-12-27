@@ -26,6 +26,7 @@ export const merch = {
   fit: ["Semi-boxy fit", "Drop shoulder"],
   price: "৳750",
   priceNote: "750 taka per hoodie",
+  coords: "23° 42′ 37″ N, 90° 24′ 27″ E",
   date: "28 October 1992",
   /** The scroll story: the hoodie turns from back to front, then close-ups. */
   steps: [
