@@ -9,10 +9,13 @@ import { type Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 // Runs before the first paint. `js` lets the phone menu hide; `motion` lets sections wait for
-// their scroll intro. If the site's script has not started within 2.5s, show everything.
+// their scroll intro. If the site's script has not started 1.5s after the page has finished
+// loading (or 10s at the latest), show everything. The old fixed 2.5s fired on slow phones while the
+// script was still on its way, so the page switched to its still version mid-entrance (27 Dec 2026).
 const motionBoot =
   "(function(){var d=document.documentElement;d.classList.add('js','motion');" +
-  "setTimeout(function(){if(!window.__ndescMotion)d.classList.remove('motion')},2500)})()";
+  "function f(){if(!window.__ndescMotion)d.classList.remove('motion')}" +
+  "addEventListener('load',function(){setTimeout(f,1500)});setTimeout(f,10000)})()";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "http://localhost:3000";
 
