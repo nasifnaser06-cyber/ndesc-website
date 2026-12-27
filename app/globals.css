@@ -108,23 +108,23 @@ main:focus { outline: none; }
 .brand { display: flex; align-items: center; gap: var(--s3); color: var(--starlight); text-decoration: none; margin-right: auto; }
 .brand:hover { color: var(--starlight); }
 .brand-name { font-family: var(--font-head); font-weight: var(--weight-head); font-size: 0.9375rem; line-height: 1.15; }
-.main-nav ul { list-style: none; padding: 0; display: flex; gap: var(--s4); }
-.main-nav a { color: var(--starlight); text-decoration: none; padding: var(--s2) var(--s1); display: inline-block; }
+.main-nav ul { list-style: none; padding: 0; display: flex; gap: var(--s3); }
+.main-nav a { color: var(--starlight); text-decoration: none; padding: var(--s2) var(--s1); display: inline-block; white-space: nowrap; }
 .main-nav a:hover { color: var(--sprout); }
 .main-nav a[aria-current="page"] { color: var(--sprout); text-decoration: none; } /* No underline on the current page (Mahmud, 23 Nov 2026) */
 .only-menu { display: none; }
 .header-tools { display: flex; align-items: center; gap: var(--s3); }
 /* On wide screens the tools hold only the hidden menu button, so take them out of the row and let the menu reach the right edge. */
-@media (min-width: 1161px) { .header-tools:not(:has(> :not(.menu-btn))) { display: none; } }
+@media (min-width: 1241px) { .header-tools:not(:has(> :not(.menu-btn))) { display: none; } }
 .lang { display: inline-flex; border: 1px solid var(--edge); border-radius: 999px; overflow: hidden; }
 .lang a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 var(--s3); font-size: 0.875rem; color: var(--starlight); text-decoration: none; }
 .lang a.on { background: var(--starlight); color: var(--night); }
 .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--starlight); cursor: pointer; }
 
-/* The menu folds into the menu button up to 1160px: with the club name and the Register button
-   beside it, the full menu needs about 1120px to sit on one line (20 Nov 2026), plus some margin
-   for wider font rendering. */
-@media (max-width: 1160px) {
+/* The menu folds into the menu button up to 1240px. With Merch added (27 Dec 2026) the club name,
+   seven links and the Register button need about 1180px on one line (links 12px apart), plus some
+   margin for wider font rendering. Was 1160px with six links. */
+@media (max-width: 1240px) {
   .header-row { flex-wrap: wrap; }
   /* The top row keeps its full 72px height when the menu opens below it. Without this the row
      shrank to its tallest item and the logo slid up to the screen edge (Mahmud, 23 Nov 2026). */
@@ -1280,7 +1280,7 @@ body:has(.ps-four) .site-header {
    The panel carries the glass (half-strength page colour over a 28px blur) and the soft bottom fade;
    the bar above it turns solid while it is open, because a blur inside a blurred element can't see
    the page. */
-@media (max-width: 1160px) {
+@media (max-width: 1240px) {
   .site-header { --header-bar-solid: #162847; }
   body:has(.ness-three) .site-header { --header-bar-solid: #e6f0f5; }
   body:has(.ps-four) .site-header { --header-bar-solid: #0b1c33; }

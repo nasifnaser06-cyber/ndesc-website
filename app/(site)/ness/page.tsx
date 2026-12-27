@@ -13,7 +13,7 @@ const title = "NESS X";
 const description = "NESS X, the 10th National Earth and Space Summit: 28–30 January 2027 at Notre Dame College, Dhaka. Olympiads, quizzes, team contests, exhibitions and talks. Register now.";
 export async function generateMetadata() {
   const lang: Locale = "en";
-  return meta(lang, "/ness", title, description, { src: ness2027Banner.social, alt: ness2027Banner.alt });
+  return meta(lang, "/ness", title, description, { src: ness2027Banner.social, alt: ness2027Banner.socialAlt, width: ness2027Banner.socialSize[0], height: ness2027Banner.socialSize[1] });
 }
 
 function SegmentList({ items, lang }: { items: Segment[]; lang: Locale }) {

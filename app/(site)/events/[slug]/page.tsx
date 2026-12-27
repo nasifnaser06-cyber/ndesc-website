@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   if (!e) return {};
   // The NESS X event entry forwards to the NESS X page (Mahmud, 27 Nov 2026).
   if (slug === "ness-x") return { title: e.title, robots: { index: false }, alternates: { canonical: path(lang, "/ness") } };
-  return meta(lang, `/events/${slug}`, e.title, e.summary, e.poster?.social ? { src: e.poster.social, alt: e.poster.alt } : undefined);
+  return meta(lang, `/events/${slug}`, e.title, e.summary, e.poster?.social ? { src: e.poster.social, alt: e.poster.socialAlt ?? e.poster.alt, width: e.poster.socialSize?.[0], height: e.poster.socialSize?.[1] } : undefined);
 }
 
 export default async function EventPage({ params }: Props) {

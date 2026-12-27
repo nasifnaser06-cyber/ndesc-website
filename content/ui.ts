@@ -9,6 +9,7 @@ export const ui = {
     photosphere: "Photosphere 7.0",
     events: "Events",
     explore: "Explore",
+    merch: "Merch",
     factsFriday: "FactsFriday",
     olympiadTeams: "Olympiad Teams",
     publications: "Publications",
