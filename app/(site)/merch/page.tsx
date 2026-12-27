@@ -108,12 +108,14 @@ export default async function Merch() {
           </svg>
         </div>
         <p className="mhero-date">
+          <span>{merch.coords}</span>
           <span>{merch.date}</span>
         </p>
         <h1 id="h-merch" className="merch-title mhero-t">
           <span>Exclusive</span> Hoodie
         </h1>
         <p className="mhero-lead">{merch.lead}</p>
+        <p className="mhero-price">{merch.price}</p>
         <div className="mhero-tags">
           <ExternalLink className="btn merch-btn" href={merchFormLink()} lang={lang}>Pre-order now</ExternalLink>
         </div>
