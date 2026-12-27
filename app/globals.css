@@ -1659,7 +1659,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
    (never wider than the space to the screen edge) and stands in front of any text he overlaps,
    with a soft navy halo round him that fades the text behind. Computers: see the desktop block
    (bigger word, lead no wider than the word). */
-.merch-title .mhero-word { display: inline-block; position: relative; font-size: 1em; letter-spacing: inherit; color: inherit; margin: 0; --lw: min(1.6em, calc((100vw - 4.38em) / 2 / 0.94 - 6px)); --cap: 0.15em; }
+.merch-title .mhero-word { display: inline-block; position: relative; font-size: 1em; letter-spacing: inherit; color: inherit; margin: 0; --cap: 0.15em; }
 /* The title is raised above the lead and price, so the bear is drawn in front of any text he overlaps. */
 .mhero-t { position: relative; z-index: 3; }
 .mhero-lean { position: absolute; z-index: 2; left: calc(100% - var(--lw) * 0.06); top: calc(var(--cap) - var(--lw) * 1.534 * 0.333); width: var(--lw); height: auto; pointer-events: none; filter: drop-shadow(0 0 3px rgba(21, 30, 53, 1)) drop-shadow(0 0 9px rgba(21, 30, 53, 0.9)) drop-shadow(0 8px 14px rgba(4, 8, 20, 0.4)); }
@@ -1697,11 +1697,13 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-date { margin: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; color: var(--m-sand); }
 .mhero-t { margin-top: var(--s4); }
 .mhero-lead { margin: 0; max-width: min(52ch, 100%); color: var(--starlight); font-size: clamp(0.75rem, 3.3vw, 1rem); line-height: 1.55; text-wrap: balance; } /* two lines (Mahmud, 27 Dec 2026) */
-/* Phones (Mahmud, 27 Dec 2026): the leaning bear stands right of HOODIE, so the lead is kept to about
-   the word's width (a little wider, up to where his body starts) and set smaller, so it never runs
-   under him. --tf is the title size; desktop sets its own. */
-.mhero { --tf: clamp(3.25rem, 8vw, 5rem); }
-.mhero-lead { max-width: calc(var(--tf) * 4.95); font-size: clamp(0.75rem, calc(var(--tf) * 0.245), 0.9375rem); line-height: 1.5; }
+/* Phones (Mahmud, 27 Dec 2026): the lead stays on two lines (his rule) and must not run under the
+   leaning bear. It keeps the full width, sized to fit two lines, and starts just below his feet:
+   the title gets a bottom margin of whatever part of him hangs below the word. --tf is the title
+   size and --lw his width (both set here for phones; desktop sets its own). */
+.mhero { --tf: clamp(3.25rem, 8vw, 5rem); --lw: min(calc(var(--tf) * 1.6), calc((100vw - var(--tf) * 4.38) / 2 / 0.94 - 6px)); }
+.mhero-lead { max-width: min(52ch, 100%); font-size: clamp(0.6875rem, calc((100vw - 2rem) / 29), 1rem); line-height: 1.5; }
+.mhero-t { margin-bottom: max(0px, calc(var(--lw) * 1.023 - var(--tf) * 0.77 - 0.5rem)); }
 .mhero-price { margin: var(--s3) 0 0; font-size: clamp(1.75rem, 3.4vw, 2.25rem); font-weight: 800; line-height: 1; color: var(--m-white); font-variant-numeric: tabular-nums; }
 .mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
@@ -1726,7 +1728,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   /* the bear: a bigger word, and a lead no wider than the word, so he never covers the text */
   .mhero { --tf: clamp(4.75rem, 6.6vw, 6.25rem); }
   .mhero .merch-title { font-size: var(--tf); }
-  .merch-title .mhero-word { --lw: 1.8em; margin-right: 0; }
+  .mhero { --lw: calc(var(--tf) * 1.8); }
+  .merch-title .mhero-word { margin-right: 0; }
   .mhero-t { margin-bottom: 0; }
   .mhero-lead { max-width: calc(var(--tf) * 4.7); font-size: max(0.75rem, calc(var(--tf) * 0.157)); text-wrap: balance; }
 }
