@@ -88,6 +88,7 @@ export default async function Merch() {
       <div className="merch-bg" aria-hidden="true" />
 
       <div className="wrap mhero" role="region" aria-labelledby="h-merch">
+        <div className="mhero-art">
         <div className="mhero-map">
           <Sparkle className="s1" size={40} />
           <Sparkle className="s2" size={22} />
@@ -111,6 +112,7 @@ export default async function Merch() {
           <span>{merch.coords}</span>
           <span>{merch.date}</span>
         </p>
+        </div>
         <h1 id="h-merch" className="merch-title mhero-t">
           <span>Exclusive</span> Hoodie
         </h1>
