@@ -1645,6 +1645,9 @@ body:has(.merch-bg) .site-header { --header-glass: rgba(21, 30, 53, 0.84); --hea
 body:has(.merch-bg) .site-footer { background: rgba(16, 23, 42, 0.7); padding-bottom: 6.5rem; }
 @media (prefers-reduced-transparency: reduce) { body:has(.merch-bg) .site-footer { background: #10172a; } }
 body:has(.merch-bg) main { font-family: "Montserrat", system-ui, sans-serif; font-weight: 600; }
+/* Nothing on this page may widen it sideways (the leaning bear and the sparkles sit near the edge;
+   phones let people slide into the extra width). clip, unlike hidden, keeps position: sticky working. */
+body:has(.merch-bg) main { overflow-x: clip; }
 body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 
 .merch-kicker { margin: 0; color: var(--m-sand); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -1793,7 +1796,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mshow { height: 633svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
+  html.motion .mshow { height: 655svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.4 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
   html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: calc(min(36rem, 40vw) * var(--zmax, 2.8)); will-change: transform, opacity; }
   html.motion .mshow-front { display: block; opacity: 0; }
@@ -1811,7 +1814,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
-  html.motion .mshow { height: 633svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
+  html.motion .mshow { height: 655svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.4 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
   html.motion .mshow-cam { width: calc(min(78vw, 40svh) * var(--zmax, 2.8)); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
@@ -1865,8 +1868,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-table thead th + th { border-left-color: rgba(15, 30, 54, 0.22); }
 .merch-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
 .merch-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-/* One card now (How to pre-order removed, Mahmud 27 Dec 2026): on wide screens its three groups sit in a row. */
-@media (min-width: 761px) { .merch-order .merch-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); } }
+/* One card: How to pre-order (Who can order removed, Mahmud 27 Dec 2026). On wide screens its four steps sit in two columns. */
+@media (min-width: 761px) { .merch-order .merch-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s6); } }
 .merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
 .merch-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
