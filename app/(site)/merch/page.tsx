@@ -7,7 +7,7 @@ import { starMapLines, starMapRing, starMapSize } from "@/content/merchStarMap";
 import { ContactLink, ExternalLink } from "@/components/bits";
 import MerchShow from "@/components/MerchShow";
 import MerchBar from "@/components/MerchBar";
-import MerchGallery from "@/components/MerchGallery";
+import MerchCue from "@/components/MerchCue";
 import MerchBear from "@/components/MerchBear";
 
 // ndesc.com/merch: the NDESC Exclusive Hoodie pre-order page.
@@ -118,7 +118,7 @@ export default async function Merch() {
         <div className="mhero-tags">
           <ExternalLink className="btn merch-btn" href={merchFormLink()} lang={lang}>Pre-order now</ExternalLink>
         </div>
-        <MerchGallery />
+        <MerchCue />
       </div>
 
       <MerchShow
