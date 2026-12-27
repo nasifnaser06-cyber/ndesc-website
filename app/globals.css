@@ -1885,3 +1885,40 @@ html.mgal-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .mgal[open] { animation: mgal-fade 0.15s ease-out; } }
 @keyframes mgal-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes mgal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* The polar bear at the end (preview, 27 Dec 2026): ?bear=a|b|c|d. Phones: above the card.
+   Computers: beside the button, inside the card's right side. */
+.merch-cta-zone { position: relative; --bw: min(62vw, 300px); --bh: calc(var(--bw) * 1.4625); }
+.merch-cta-zone .merch-cta { z-index: 1; }
+.mbear { position: relative; z-index: 2; display: flex; justify-content: center; pointer-events: none; margin-bottom: calc(var(--bh) * -0.05); }
+.mbear img { display: block; width: var(--bw); height: auto; transform-origin: 50% 100%; }
+.mbear-shadow { position: absolute; left: 50%; bottom: 1%; width: calc(var(--bw) * 0.6); height: 22px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 8, 20, 0.6), rgba(4, 8, 20, 0)); }
+/* B: behind the card, peeking over its top edge; the card goes solid so he can't show through */
+.mbear-b { z-index: 0; margin-bottom: calc(var(--bh) * -0.6); }
+.mbear-b .mbear-shadow { display: none; }
+.merch-cta-zone:has(.mbear-b) .merch-cta { background: #1c2847; }
+@media (prefers-reduced-motion: no-preference) {
+  .mbear-a img, .mbear-d img { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.97); }
+  .mbear-a.is-in img, .mbear-d.is-in img { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mbear-a .mbear-shadow, .mbear-d .mbear-shadow { opacity: 0; }
+  .mbear-a.is-in .mbear-shadow, .mbear-d.is-in .mbear-shadow { opacity: 1; transition: opacity 0.9s ease-out 0.2s; }
+  .mbear-c img { opacity: 0; will-change: transform; }
+  .mbear-b img { will-change: transform; }
+  .mbear-d.is-in img { animation: mbear-sway 5s ease-in-out 1.2s infinite; }
+}
+@keyframes mbear-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2.2deg); } 70% { transform: rotate(2.2deg); } }
+@keyframes mbear-hop { 0%, 100% { transform: none; } 40% { transform: translate3d(0, -16px, 0) rotate(-2deg); } 70% { transform: translate3d(0, 2px, 0); } }
+@media (min-width: 901px) {
+  .merch-cta-zone { --bw: 300px; }
+  .merch-cta-zone .merch-cta { padding-right: calc(var(--bw) + var(--s6)); }
+  .mbear { position: absolute; right: 2%; bottom: 18px; margin: 0; }
+  .mbear-b { bottom: auto; top: calc(var(--bh) * -0.4); right: 7%; }
+  .merch-cta-zone:has(.mbear-b) { margin-top: calc(var(--bh) * 0.4); }
+  .merch-cta-zone:has(.mbear-b) .merch-cta { padding-right: var(--s5); }
+  .mbear-d img { pointer-events: auto; }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mbear-d.is-in img:hover { animation: mbear-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+.merch-cta-zone .merch-cta .c1, .merch-cta-zone .merch-cta .c2 { display: none; } /* the bear takes their place */
+@media (max-width: 900px) { .mbear-c { z-index: 0; } } /* phones: he rises from behind the card instead of across its text */
