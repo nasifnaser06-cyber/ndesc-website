@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
 import { type Locale } from "@/lib/i18n";
 import { meta } from "@/lib/view";
-import { site } from "@/content/site";
 import { merch, merchFormLink } from "@/content/merch";
 import { starMapLines, starMapRing, starMapSize } from "@/content/merchStarMap";
-import { ContactLink, ExternalLink } from "@/components/bits";
+import { ExternalLink } from "@/components/bits";
 import MerchShow from "@/components/MerchShow";
 import MerchBar from "@/components/MerchBar";
 import MerchCue from "@/components/MerchCue";
@@ -195,14 +194,6 @@ export default async function Merch() {
             <strong>{merch.price}</strong>
           </p>
           <ExternalLink className="btn merch-btn" href={merchFormLink()} lang={lang}>Pre-order now</ExternalLink>
-          <div className="merch-follow">
-            <p className="merch-muted">Questions?</p>
-            <p className="merch-contact">Contact us</p>
-            <ul className="contact-links">
-              <li><ContactLink kind="facebook" value={site.social.facebook} lang={lang} /></li>
-              <li><ContactLink kind="instagram" value={site.social.instagram} lang={lang} /></li>
-            </ul>
-          </div>
         </div>
         </div>
       </section>
