@@ -1697,6 +1697,11 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-date { margin: 0; display: flex; flex-direction: column; gap: 2px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; color: var(--m-sand); }
 .mhero-t { margin-top: var(--s4); }
 .mhero-lead { margin: 0; max-width: min(52ch, 100%); color: var(--starlight); font-size: clamp(0.75rem, 3.3vw, 1rem); line-height: 1.55; text-wrap: balance; } /* two lines (Mahmud, 27 Dec 2026) */
+/* Phones (Mahmud, 27 Dec 2026): the leaning bear stands right of HOODIE, so the lead is kept to about
+   the word's width (a little wider, up to where his body starts) and set smaller, so it never runs
+   under him. --tf is the title size; desktop sets its own. */
+.mhero { --tf: clamp(3.25rem, 8vw, 5rem); }
+.mhero-lead { max-width: calc(var(--tf) * 4.95); font-size: clamp(0.75rem, calc(var(--tf) * 0.245), 0.9375rem); line-height: 1.5; }
 .mhero-price { margin: var(--s3) 0 0; font-size: clamp(1.75rem, 3.4vw, 2.25rem); font-weight: 800; line-height: 1; color: var(--m-white); font-variant-numeric: tabular-nums; }
 .mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: column; align-items: center; gap: 2px; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
