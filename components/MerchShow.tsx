@@ -299,11 +299,11 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
             <i className="mshow-shadow" ref={shadow} />
             <div className="mshow-face mshow-back" ref={backFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w, ${bp}/merch/hoodie-back-1960.webp 1960w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={980} height={883} decoding="async" />
+              <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w, ${bp}/merch/hoodie-back-1960.webp 1960w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={980} height={883} decoding="async" fetchPriority="low" />
             </div>
             <div className="mshow-face mshow-front" ref={frontFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w, ${bp}/merch/hoodie-front-2000.webp 2000w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={1000} height={1212} decoding="async" />
+              <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w, ${bp}/merch/hoodie-front-2000.webp 2000w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={1000} height={1212} decoding="async" fetchPriority="low" />
             </div>
           </div>
         </div>
