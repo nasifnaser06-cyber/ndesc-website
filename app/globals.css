@@ -1876,8 +1876,9 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-table thead th + th { border-left-color: rgba(15, 30, 54, 0.22); }
 .merch-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
 .merch-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-/* One card: How to order (Who can order removed, Mahmud 27 Dec 2026). On wide screens its four steps sit in two columns. */
-@media (min-width: 761px) { .merch-order .merch-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s6); } }
+/* One card: How to order (Who can order removed, Mahmud 27 Dec 2026). On wide screens its four steps sit in two columns,
+   read down each column: 1 and 2 on the left, 3 and 4 on the right (Mahmud, 27 Dec 2026). */
+@media (min-width: 761px) { .merch-order .merch-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); grid-auto-flow: column; gap: var(--s4) var(--s6); } }
 .merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
 .merch-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
