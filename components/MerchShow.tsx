@@ -23,13 +23,22 @@ import { merch, merchCallouts } from "@/content/merch";
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
-const TOTAL = 7.1; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
+/**
+ * Timeline length (Mahmud, 27 Dec 2026: "the scroll is too long, it feels laggy"). Every time in
+ * this file is written at the original pace and multiplied by K, so the whole show takes 25% less
+ * scrolling. Keep the section height in globals.css at (TOTAL + 1) screens.
+ */
+const K = 0.75;
+const TOTAL = 7.1 * K; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
 /**
  * The hoodie is laid out at its largest zoom and scaled down, never up (Mahmud, 27 Dec 2026: it
  * looked soft when zoomed). A layer promoted for transforms is drawn once at its laid-out size, so
  * scaling it up stretched those pixels; scaling down from the largest size keeps the fabric sharp.
  */
 const ZMAX = 2.8;
+/** The widest hoodie picture, in pixels. Laying the stage out bigger than this on a dense phone
+ *  screen only costs memory and drawing time without adding detail, so the zoom size is capped. */
+const IMG_W = 2000;
 
 /**
  * Back to front (Mahmud, 27 Dec 2026, replacing the turntable): the back face drifts up,
@@ -37,8 +46,8 @@ const ZMAX = 2.8;
  * rises from below the stage, tilted, and lands upright with a strong ease-out, like the first
  * arrival. Times in screens; the camera holds still at the whole-hoodie pose meanwhile.
  */
-const OUT: [number, number] = [2.8, 3.0];
-const IN: [number, number] = [3.0, 3.5];
+const OUT: [number, number] = [2.8 * K, 3.0 * K];
+const IN: [number, number] = [3.0 * K, 3.5 * K];
 
 type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; o?: number };
 
@@ -50,29 +59,29 @@ function keys(phone: boolean): Key[] {
   const [map, emblem, fleece, fit] = merchCallouts;
   return [
     { t: 0, a: C, to: [land[0], land[1] + (phone ? 0.62 : 0.7)], s: phone ? 0.86 : 0.8, rz: phone ? -16 : -24 },
-    { t: 0.96, a: C, to: land, s: 1, rz: 0 },
-    { t: 1.28, a: C, to: land, s: 1, rz: 0 },
-    { t: 1.92, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
-    { t: 2.4, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
-    { t: 2.8, a: C, to: look, s: 1, rz: 0 },
+    { t: 0.96 * K, a: C, to: land, s: 1, rz: 0 },
+    { t: 1.28 * K, a: C, to: land, s: 1, rz: 0 },
+    { t: 1.92 * K, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
+    { t: 2.4 * K, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
+    { t: 2.8 * K, a: C, to: look, s: 1, rz: 0 },
     { t: IN[1], a: C, to: look, s: 1, rz: 0 }, // back out, front in (OUT and IN above)
-    { t: 3.98, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
-    { t: 4.46, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
-    { t: 4.94, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
-    { t: 5.42, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
-    { t: 5.9, a: C, to: look, s: 1.05, rz: 0 },
-    { t: 6.38, a: C, to: look, s: 1.05, rz: 0 },
-    { t: 7.1, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
+    { t: 3.98 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 4.46 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 4.94 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 5.42 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 5.9 * K, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 6.38 * K, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 7.1 * K, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
   ];
 }
 
 /** When each box is shown: fade in from t0 to t1, out from t2 to t3 (screens). Fit is matched last. */
 const WINDOWS: Record<string, [number, number, number, number]> = {
-  copy: [0.72, 0.96, 1.28, 1.52],
-  map: [1.84, 2.08, 2.4, 2.64],
-  emblem: [3.9, 4.14, 4.46, 4.7],
-  fleece: [4.86, 5.1, 5.42, 5.66],
-  fit: [5.9, 6.14, 6.38, 6.62],
+  copy: [0.72 * K, 0.96 * K, 1.28 * K, 1.52 * K],
+  map: [1.84 * K, 2.08 * K, 2.4 * K, 2.64 * K],
+  emblem: [3.9 * K, 4.14 * K, 4.46 * K, 4.7 * K],
+  fleece: [4.86 * K, 5.1 * K, 5.42 * K, 5.66 * K],
+  fit: [5.9 * K, 6.14 * K, 6.38 * K, 6.62 * K],
 };
 
 // Sine in-out: every move starts and ends softly with an even middle (cubic peaked at 3x the average speed).
@@ -112,11 +121,18 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         dots: g ? Array.from(g.querySelectorAll(".dot")) : [],
       };
     });
-    const geo = { top: 0, vh: 1, SW: 1, SH: 1, W: 1, phone: false, box: [] as { x: number; y: number; w: number; h: number }[] };
+    const geo = { top: 0, vh: 1, SW: 1, SH: 1, W: 1, Z: ZMAX, phone: false, box: [] as { x: number; y: number; w: number; h: number }[] };
     const measure = () => {
-      geo.vh = window.innerHeight;
+      // Zoom size: no bigger than the picture itself on this screen (ZMAX at most, 1.6 at least).
+      // Set once here, never per frame, so it costs one layout.
+      const base = cm.offsetWidth / geo.Z;
+      const z = Math.round(clamp(IMG_W / (base * (window.devicePixelRatio || 1)), 1.6, ZMAX) * 100) / 100;
+      if (z !== geo.Z) { geo.Z = z; el.style.setProperty("--zmax", String(z)); }
+      // One screen of scrolling = the stage's height (100svh). window.innerHeight changes when a
+      // phone's address bar slides away, which made the show jump; the stage height does not.
+      geo.vh = st.clientHeight || window.innerHeight;
       geo.top = el.getBoundingClientRect().top + window.scrollY;
-      geo.SW = st.clientWidth; geo.SH = st.clientHeight; geo.W = cm.offsetWidth / ZMAX;
+      geo.SW = st.clientWidth; geo.SH = st.clientHeight; geo.W = cm.offsetWidth / geo.Z;
       geo.phone = window.innerWidth <= 900;
       geo.box = boxes.current.map((bx) => (bx ? { x: bx.offsetLeft, y: bx.offsetTop, w: bx.offsetWidth, h: bx.offsetHeight } : { x: 0, y: 0, w: 0, h: 0 }));
     };
@@ -144,7 +160,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const f = ease(clamp((t - k[i].t) / (k[i + 1].t - k[i].t)));
       const mix = (x: number, y: number) => x + (y - x) * f;
       const dx = mix(A.dx, B.dx), dy = mix(A.dy, B.dy), s = mix(A.s, B.s);
-      cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${(s / ZMAX).toFixed(5)})`;
+      cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${(s / geo.Z).toFixed(5)})`;
       cm.style.opacity = mix(A.o, B.o).toFixed(3);
       fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg)`;
       const bf = backFace.current, ff = frontFace.current, sh = shadow.current;
@@ -155,11 +171,12 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         const qo = easeIn(po);
         bf.style.opacity = (1 - qo).toFixed(3);
         bf.style.transform = qo > 0 ? `translate3d(0, ${(-qo * 14).toFixed(2)}%, 0) scale(${(1 - qo * 0.08).toFixed(4)})` : "";
-        bf.style.filter = qo > 0.01 && qo < 1 ? `blur(${(qo * 6).toFixed(2)}px)` : "";
+        // Phones skip the blur: a blur filter on this large layer is redrawn every frame and stutters.
+        bf.style.filter = !phone && qo > 0.01 && qo < 1 ? `blur(${(qo * 6).toFixed(2)}px)` : "";
         // Front: from below the stage, tilted and a little smaller, to its resting pose.
         const ri = clamp((t - IN[0]) / (IN[1] - IN[0]));
         const qi = easeOut(ri);
-        const rise = (phone ? 0.62 : 0.7) * SH * ZMAX, tilt = phone ? -16 : -24, s0 = phone ? 0.86 : 0.8;
+        const rise = (phone ? 0.62 : 0.7) * SH * geo.Z, tilt = phone ? -16 : -24, s0 = phone ? 0.86 : 0.8;
         ff.style.opacity = ri > 0 ? "1" : "0";
         ff.style.transform = ri > 0 && ri < 1
           ? `translate3d(0, ${((1 - qi) * rise).toFixed(1)}px, 0) rotate(${((1 - qi) * tilt).toFixed(2)}deg) scale(${(s0 + (1 - s0) * qi).toFixed(4)})`
@@ -226,7 +243,16 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    const onResize = () => { measure(); shown = -1; onScroll(); };
+    // Re-measure on resize but keep the drawn position, so the catch-up glides to the new spot
+    // instead of snapping (an address bar sliding away used to cause a visible jump).
+    const onResize = () => { measure(); onScroll(); };
+
+    // Decode the hoodie pictures ahead of time, while the opening is on screen, so the first frames
+    // of the rise are not held up decoding a 2000px image.
+    const imgs = Array.from(st.querySelectorAll<HTMLImageElement>(".mshow-face img"));
+    const warm = () => imgs.forEach((im) => { if (im.decode) im.decode().catch(() => {}); });
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (idle) idle(warm, { timeout: 1500 }); else setTimeout(warm, 300);
 
     measure();
     onScroll();

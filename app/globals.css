@@ -1744,9 +1744,9 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mshow { height: 810svh; }
+  html.motion .mshow { height: 633svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1 */
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
-  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: calc(min(36rem, 40vw) * 2.8); will-change: transform, opacity; }
+  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: calc(min(36rem, 40vw) * var(--zmax, 2.8)); will-change: transform, opacity; }
   html.motion .mshow-front { display: block; opacity: 0; }
   html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
   html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
@@ -1762,8 +1762,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
-  html.motion .mshow { height: 810svh; }
-  html.motion .mshow-cam { width: calc(min(78vw, 40svh) * 2.8); }
+  html.motion .mshow { height: 633svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1 */
+  html.motion .mshow-cam { width: calc(min(78vw, 40svh) * var(--zmax, 2.8)); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
   html.motion .mshow-box { padding: var(--s4); }

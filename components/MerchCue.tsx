@@ -9,7 +9,7 @@
  * Without JavaScript, or with reduced motion (the show is then a plain list), it is an ordinary
  * link to the top of the story.
  */
-const LANDED = 1.1; // screens into the show: the hoodie has landed and its first text is fully shown
+const LANDED = 0.84; // screens into the show: the hoodie has landed and its first text is fully shown (MerchShow K = 0.75)
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // cubic in-out
 
 export default function MerchCue() {
@@ -19,10 +19,12 @@ export default function MerchCue() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     const from = window.scrollY;
-    const to = show.getBoundingClientRect().top + from + LANDED * window.innerHeight;
+    // one screen = the pinned stage height (100svh), as MerchShow counts it
+    const screen = document.querySelector<HTMLElement>(".mshow-stage")?.clientHeight || window.innerHeight;
+    const to = show.getBoundingClientRect().top + from + LANDED * screen;
     const dist = to - from;
     // about 2.2s for the usual distance, never shorter than 1.4s or longer than 2.8s
-    const dur = Math.min(2800, Math.max(1400, 2200 * Math.sqrt(Math.abs(dist) / (1.9 * window.innerHeight))));
+    const dur = Math.min(2800, Math.max(1400, 2200 * Math.sqrt(Math.abs(dist) / (1.9 * screen))));
     const html = document.documentElement;
     const prev = html.style.scrollBehavior;
     html.style.scrollBehavior = "auto";
