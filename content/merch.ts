@@ -22,7 +22,7 @@ export const merch = {
   /** The form's "Hoodie Size" question, so the bar can open the form with the size already picked. */
   sizeEntry: "1352012823",
   kicker: "Limited time drop for the first time",
-  lead: "A heavyweight hoodie featuring the sky above Notre Dame College on the day the club was founded.",
+  lead: "A hoodie featuring the sky above Notre Dame College on the day the club was founded.",
   fit: ["Semi-boxy fit", "Drop shoulder"],
   price: "৳750",
   priceNote: "750 taka per hoodie",
