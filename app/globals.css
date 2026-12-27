@@ -1744,7 +1744,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   html.motion .mshow { height: 810svh; }
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
-  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
+  html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: calc(min(36rem, 40vw) * 2.8); will-change: transform, opacity; }
   html.motion .mshow-front { display: block; opacity: 0; }
   html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
   html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
@@ -1761,7 +1761,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
   html.motion .mshow { height: 810svh; }
-  html.motion .mshow-cam { width: min(78vw, 40svh); }
+  html.motion .mshow-cam { width: calc(min(78vw, 40svh) * 2.8); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
   html.motion .mshow-box { padding: var(--s4); }
@@ -1885,3 +1885,29 @@ html.mgal-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .mgal[open] { animation: mgal-fade 0.15s ease-out; } }
 @keyframes mgal-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes mgal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* The polar bear at the end (Mahmud, 27 Dec 2026, option D). Phones: standing on top of the card.
+   Computers: inside the card's right side, beside the button. */
+.merch-cta-zone { position: relative; --bw: min(62vw, 300px); --bh: calc(var(--bw) * 1.4625); }
+.merch-cta-zone .merch-cta { z-index: 1; }
+.merch-cta-zone .merch-cta .c1, .merch-cta-zone .merch-cta .c2 { display: none; } /* the bear takes their place */
+.mbear { position: relative; z-index: 2; display: flex; justify-content: center; pointer-events: none; margin-bottom: calc(var(--bh) * -0.05); }
+.mbear img { display: block; width: var(--bw); height: auto; transform-origin: 50% 100%; }
+.mbear-shadow { position: absolute; left: 50%; bottom: 1%; width: calc(var(--bw) * 0.6); height: 22px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 8, 20, 0.6), rgba(4, 8, 20, 0)); }
+@media (prefers-reduced-motion: no-preference) {
+  .mbear img { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.97); }
+  .mbear.is-in img { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: mbear-sway 5s ease-in-out 1.2s infinite; }
+  .mbear .mbear-shadow { opacity: 0; }
+  .mbear.is-in .mbear-shadow { opacity: 1; transition: opacity 0.9s ease-out 0.2s; }
+}
+@keyframes mbear-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2.2deg); } 70% { transform: rotate(2.2deg); } }
+@keyframes mbear-hop { 0%, 100% { transform: none; } 40% { transform: translate3d(0, -16px, 0) rotate(-2deg); } 70% { transform: translate3d(0, 2px, 0); } }
+@media (min-width: 901px) {
+  .merch-cta-zone { --bw: 300px; }
+  .merch-cta-zone .merch-cta { padding-right: calc(var(--bw) + var(--s6)); }
+  .mbear { position: absolute; right: 2%; bottom: 18px; margin: 0; }
+  .mbear img { pointer-events: auto; }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mbear.is-in img:hover { animation: mbear-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+}

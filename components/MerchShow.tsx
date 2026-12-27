@@ -24,6 +24,12 @@ const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
 const TOTAL = 7.1; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
+/**
+ * The hoodie is laid out at its largest zoom and scaled down, never up (Mahmud, 27 Dec 2026: it
+ * looked soft when zoomed). A layer promoted for transforms is drawn once at its laid-out size, so
+ * scaling it up stretched those pixels; scaling down from the largest size keeps the fabric sharp.
+ */
+const ZMAX = 2.8;
 
 /**
  * Back to front (Mahmud, 27 Dec 2026, replacing the turntable): the back face drifts up,
@@ -110,7 +116,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
     const measure = () => {
       geo.vh = window.innerHeight;
       geo.top = el.getBoundingClientRect().top + window.scrollY;
-      geo.SW = st.clientWidth; geo.SH = st.clientHeight; geo.W = cm.offsetWidth;
+      geo.SW = st.clientWidth; geo.SH = st.clientHeight; geo.W = cm.offsetWidth / ZMAX;
       geo.phone = window.innerWidth <= 900;
       geo.box = boxes.current.map((bx) => (bx ? { x: bx.offsetLeft, y: bx.offsetTop, w: bx.offsetWidth, h: bx.offsetHeight } : { x: 0, y: 0, w: 0, h: 0 }));
     };
@@ -138,7 +144,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const f = ease(clamp((t - k[i].t) / (k[i + 1].t - k[i].t)));
       const mix = (x: number, y: number) => x + (y - x) * f;
       const dx = mix(A.dx, B.dx), dy = mix(A.dy, B.dy), s = mix(A.s, B.s);
-      cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+      cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${(s / ZMAX).toFixed(5)})`;
       cm.style.opacity = mix(A.o, B.o).toFixed(3);
       fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg)`;
       const bf = backFace.current, ff = frontFace.current, sh = shadow.current;
@@ -153,7 +159,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         // Front: from below the stage, tilted and a little smaller, to its resting pose.
         const ri = clamp((t - IN[0]) / (IN[1] - IN[0]));
         const qi = easeOut(ri);
-        const rise = (phone ? 0.62 : 0.7) * SH, tilt = phone ? -16 : -24, s0 = phone ? 0.86 : 0.8;
+        const rise = (phone ? 0.62 : 0.7) * SH * ZMAX, tilt = phone ? -16 : -24, s0 = phone ? 0.86 : 0.8;
         ff.style.opacity = ri > 0 ? "1" : "0";
         ff.style.transform = ri > 0 && ri < 1
           ? `translate3d(0, ${((1 - qi) * rise).toFixed(1)}px, 0) rotate(${((1 - qi) * tilt).toFixed(2)}deg) scale(${(s0 + (1 - s0) * qi).toFixed(4)})`
@@ -183,7 +189,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         const by = phone ? bxg.y : bxg.y + bxg.h / 2;
         const r = c.ring * W * s;
         const len = Math.hypot(ax - bx, ay - by) || 1;
-        const ex = ax - ((ax - bx) / len) * (r || 6), ey = ay - ((ay - by) / len) * (r || 6);
+        const ex = ax - ((ax - bx) / len) * r, ey = ay - ((ay - by) / len) * r;
         // Each mark is drawn twice, a dark outline under a white line, so it shows on the beige
         // fabric and on the night sky alike.
         const d = clamp((o - 0.2) / 0.8);
@@ -192,7 +198,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
           line.setAttribute("x2", (bx + (ex - bx) * d).toFixed(1)); line.setAttribute("y2", (by + (ey - by) * d).toFixed(1));
         });
         mk.dots.forEach((dot, j) => {
-          dot.setAttribute("cx", ax.toFixed(1)); dot.setAttribute("cy", ay.toFixed(1)); dot.setAttribute("r", ((j === 0 ? 8 : 5) * d).toFixed(1));
+          dot.setAttribute("cx", ex.toFixed(1)); dot.setAttribute("cy", ey.toFixed(1)); dot.setAttribute("r", ((j === 0 ? 8 : 5) * d).toFixed(1));
         });
       });
     };
@@ -256,11 +262,11 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
             <i className="mshow-shadow" ref={shadow} />
             <div className="mshow-face mshow-back" ref={backFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={980} height={883} decoding="async" />
+              <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w, ${bp}/merch/hoodie-back-1960.webp 1960w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={980} height={883} decoding="async" />
             </div>
             <div className="mshow-face mshow-front" ref={frontFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={1000} height={1212} decoding="async" />
+              <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w, ${bp}/merch/hoodie-front-2000.webp 2000w`} sizes="(min-width: 901px) min(100.8rem, 112vw), min(218vw, 112svh)" alt="" width={1000} height={1212} decoding="async" />
             </div>
           </div>
         </div>
@@ -269,10 +275,10 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
             <g key={c.key} ref={(g) => { lines.current[n] = g; }}>
               <line className="under" />
               <line className="top" />
-              {/* Map and emblem: a straight line that stops at the edge of the print, no ring or dot
-                  (Mahmud, 27 Dec 2026). The other details keep a small dot where the line lands. */}
-              {c.ring === 0 && <circle className="dot under" r="0" />}
-              {c.ring === 0 && <circle className="dot top" r="0" />}
+              {/* A straight line with a small dot where it lands, on every detail (Mahmud, 27 Dec
+                  2026). Map and emblem lines stop at the edge of the print, not over it. */}
+              <circle className="dot under" r="0" />
+              <circle className="dot top" r="0" />
             </g>
           ))}
         </svg>
