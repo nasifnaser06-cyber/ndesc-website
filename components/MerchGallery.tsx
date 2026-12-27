@@ -13,9 +13,9 @@ import { merch } from "@/content/merch";
  */
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const slides = [
-  { src: "/merch/hoodie-front-1000.webp", w: 1000, h: 1212, alt: "Front of the sand hoodie with the small navy club emblem on the chest", cap: "Front", full: true },
-  { src: "/merch/hoodie-back-980.webp", w: 980, h: 883, alt: `Back of the sand hoodie with the navy star map of ${merch.date}`, cap: "Back: the 1992 star map", full: true },
+const slides: { src: string; w: number; h: number; alt: string; cap: string; full: boolean; hi?: string }[] = [
+  { src: "/merch/hoodie-front-1000.webp", w: 1000, h: 1212, alt: "Front of the sand hoodie with the small navy club emblem on the chest", cap: "Front", full: true, hi: "/merch/hoodie-front-2000.webp 2000w" },
+  { src: "/merch/hoodie-back-980.webp", w: 980, h: 883, alt: `Back of the sand hoodie with the navy star map of ${merch.date}`, cap: "Back: the 1992 star map", full: true, hi: "/merch/hoodie-back-1960.webp 1960w" },
   { src: "/merch/zoom-emblem-480.webp", w: 480, h: 480, alt: "Close-up of the navy club emblem printed on the chest", cap: "The club emblem", full: false },
   { src: "/merch/zoom-fleece-480.webp", w: 480, h: 480, alt: "Close-up of the thick, soft sand fleece", cap: "360+ GSM heavyweight fleece", full: false },
   { src: "/merch/zoom-hood-480.webp", w: 480, h: 480, alt: "Close-up of the lined hood", cap: "The hood", full: false },
@@ -90,7 +90,7 @@ export default function MerchGallery() {
         <div ref={track} className="mgal-track" tabIndex={0} aria-roledescription="carousel">
           {slides.map((s, n) => (
             <figure key={s.src} className={`mgal-slide${s.full ? "" : " is-close"}`} aria-roledescription="slide" aria-label={`${n + 1} of ${N}`}>
-              <img src={`${bp}${s.src}`} width={s.w} height={s.h} alt={s.alt} loading={n < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
+              <img src={`${bp}${s.src}`} srcSet={s.hi ? `${bp}${s.src} ${s.w}w, ${bp}${s.hi}` : undefined} sizes={s.hi ? "(min-width: 901px) 70vw, 100vw" : undefined} width={s.w} height={s.h} alt={s.alt} loading={n < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
               <figcaption>{s.cap}</figcaption>
             </figure>
           ))}

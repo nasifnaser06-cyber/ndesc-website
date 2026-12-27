@@ -22,7 +22,7 @@ export const merch = {
   /** The form's "Hoodie Size" question, so the bar can open the form with the size already picked. */
   sizeEntry: "1352012823",
   kicker: "Limited time drop for the first time",
-  lead: "The sky above Notre Dame College on the day the club was founded, on a heavyweight hoodie.",
+  lead: "A heavyweight hoodie featuring the sky above Notre Dame College on the day the club was founded.",
   fit: ["Semi-boxy fit", "Drop shoulder"],
   price: "৳750",
   priceNote: "750 taka per hoodie",
@@ -98,7 +98,8 @@ export const merch = {
  * The scroll show (27 Dec 2026): after the hoodie rises and lands, the same hoodie zooms to each
  * detail in turn and a box points at it. `anchor` is the spot on the hoodie as fractions of its
  * box (the box has the front picture's shape, 1000 x 1212; the back picture sits inside it).
- * `ring` circles the spot, as a fraction of the box width (0 for a plain dot).
+ * `ring` is how far from the spot the line stops, as a fraction of the hoodie width, so its dot
+ * lands at the edge of a larger detail (0 puts the dot on the spot itself).
  */
 export type MerchCallout = {
   key: string;
@@ -125,7 +126,7 @@ export const merchCallouts: MerchCallout[] = [
     key: "emblem",
     side: "front",
     anchor: [0.505, 0.45],
-    ring: 0.075,
+    ring: 0.056,
     kicker: "On the front",
     title: "The club emblem",
     text: "Printed in the club's navy, small and clean over the heart.",
