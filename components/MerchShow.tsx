@@ -58,8 +58,10 @@ function keys(phone: boolean): Key[] {
   const C: [number, number] = [0.5, 0.5];
   const [map, emblem, fleece, fit] = merchCallouts;
   return [
-    { t: 0, a: C, to: [land[0], land[1] + (phone ? 0.62 : 0.7)], s: phone ? 0.86 : 0.8, rz: phone ? -16 : -24 },
-    { t: 0.96 * K, a: C, to: land, s: 1, rz: 0 },
+    // Starts just below its landing spot, so the hood already shows when the stage pins (Mahmud,
+    // 27 Dec 2026: too much empty sky before the hoodie), and lands sooner.
+    { t: 0, a: C, to: [land[0], land[1] + (phone ? 0.42 : 0.5)], s: phone ? 0.86 : 0.8, rz: phone ? -16 : -24 },
+    { t: 0.8 * K, a: C, to: land, s: 1, rz: 0 },
     { t: 1.28 * K, a: C, to: land, s: 1, rz: 0 },
     { t: 1.92 * K, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
     { t: 2.4 * K, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
@@ -77,7 +79,7 @@ function keys(phone: boolean): Key[] {
 
 /** When each box is shown: fade in from t0 to t1, out from t2 to t3 (screens). Fit is matched last. */
 const WINDOWS: Record<string, [number, number, number, number]> = {
-  copy: [0.72 * K, 0.96 * K, 1.28 * K, 1.52 * K],
+  copy: [0.58 * K, 0.8 * K, 1.28 * K, 1.52 * K],
   map: [1.84 * K, 2.08 * K, 2.4 * K, 2.64 * K],
   emblem: [3.9 * K, 4.14 * K, 4.46 * K, 4.7 * K],
   fleece: [4.86 * K, 5.1 * K, 5.42 * K, 5.66 * K],
@@ -146,11 +148,17 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const { vh, SW, SH, W, phone } = geo;
       const H = W * RATIO;
       for (let n = 0; n < layers.length; n++) layers[n].style.transform = `translate3d(0, ${(-(t / TOTAL) * depth[n]).toFixed(3)}%, 0)`;
+      const h = clamp(window.scrollY / (vh * 0.7));
       if (hero) {
-        const h = clamp(window.scrollY / (vh * 0.7));
         hero.style.transform = `translate3d(0, ${(-h * 110).toFixed(1)}px, 0) scale(${(1 - h * 0.06).toFixed(4)})`;
         hero.style.opacity = (1 - h * 0.95).toFixed(3);
+        // The show now starts under the opening (see .mshow margin-top); once the opening has faded
+        // it must not catch taps meant for the show.
+        hero.style.pointerEvents = h > 0.9 ? "none" : "";
       }
+      // The constellations behind the hoodie fade in as the opening fades out, so they never sit
+      // behind the opening's text.
+      for (let n = 0; n < layers.length; n++) layers[n].style.opacity = (h * (n === layers.length - 1 ? 0.9 : 1)).toFixed(3);
 
       const k = keys(phone);
       const at = (q: Key) => ({ dx: q.to[0] * SW - q.a[0] * W * q.s, dy: q.to[1] * SH - q.a[1] * H * q.s, s: q.s, rz: q.rz, o: q.o ?? 1 });

@@ -9,7 +9,7 @@
  * Without JavaScript, or with reduced motion (the show is then a plain list), it is an ordinary
  * link to the top of the story.
  */
-const LANDED = 0.84; // screens into the show: the hoodie has landed and its first text is fully shown (MerchShow K = 0.75)
+const LANDED = 0.75; // screens into the show: the hoodie has landed and its first text is fully shown (MerchShow K = 0.75)
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // cubic in-out
 
 export default function MerchCue() {
