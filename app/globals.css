@@ -1886,28 +1886,35 @@ html.mgal-lock { overflow: hidden; }
 @keyframes mgal-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes mgal-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* The polar bear at the end (Mahmud, 27 Dec 2026, option D). Phones: standing on top of the card.
-   Computers: inside the card's right side, beside the button. */
-.merch-cta-zone { position: relative; --bw: min(62vw, 300px); --bh: calc(var(--bw) * 1.4625); }
-.merch-cta-zone .merch-cta { z-index: 1; }
+/* The polar bear at the end (Mahmud, 27 Dec 2026): option D, now standing on an iceberg inside the card.
+   The card is a glass night sky: see-through navy with a soft blur, a faint lighter haze at the bottom
+   like the sky over the horizon, and two layers of small stars. */
+.merch-cta-zone { position: relative; --bw: min(44vw, 190px); --bh: calc(var(--bw) * 1.5876); }
+.merch-cta-zone .merch-cta {
+  z-index: 1; overflow: hidden;
+  padding-top: calc(var(--bh) + var(--s5) + var(--s3));
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'><circle cx='230.2' cy='266.9' r='1.31' fill='%23fff' fill-opacity='0.66'/><circle cx='133.8' cy='338.9' r='1.17' fill='%23fff' fill-opacity='0.44'/><circle cx='88.8' cy='88.5' r='1.20' fill='%23fff' fill-opacity='0.51'/><circle cx='36.6' cy='110.7' r='1.19' fill='%23fff' fill-opacity='0.69'/><circle cx='68.6' cy='24.1' r='1.12' fill='%23fff' fill-opacity='0.68'/><circle cx='132.1' cy='249.4' r='1.48' fill='%23fff' fill-opacity='0.60'/><circle cx='33.8' cy='247.5' r='1.45' fill='%23fff' fill-opacity='0.59'/></svg>") 40px 30px / 340px 340px,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><circle cx='71.2' cy='33.2' r='0.73' fill='%23fff' fill-opacity='0.39'/><circle cx='117.9' cy='80.5' r='0.43' fill='%23fff' fill-opacity='0.65'/><circle cx='8.2' cy='95.4' r='0.43' fill='%23fff' fill-opacity='0.40'/><circle cx='93.4' cy='181.9' r='0.46' fill='%23fff' fill-opacity='0.48'/><circle cx='138.0' cy='208.5' r='0.69' fill='%23fff' fill-opacity='0.59'/><circle cx='214.8' cy='10.2' r='0.83' fill='%23fff' fill-opacity='0.52'/><circle cx='31.7' cy='25.9' r='0.55' fill='%23fff' fill-opacity='0.84'/><circle cx='39.8' cy='128.0' r='0.72' fill='%23fff' fill-opacity='0.57'/><circle cx='120.5' cy='13.8' r='0.43' fill='%23fff' fill-opacity='0.47'/><circle cx='149.7' cy='94.1' r='0.56' fill='%23fff' fill-opacity='0.70'/><circle cx='99.7' cy='65.9' r='0.80' fill='%23fff' fill-opacity='0.77'/><circle cx='53.7' cy='126.4' r='0.66' fill='%23fff' fill-opacity='0.88'/><circle cx='160.5' cy='63.3' r='0.89' fill='%23fff' fill-opacity='0.42'/><circle cx='92.0' cy='166.6' r='0.48' fill='%23fff' fill-opacity='0.64'/><circle cx='8.6' cy='147.0' r='0.78' fill='%23fff' fill-opacity='0.69'/><circle cx='192.6' cy='69.0' r='0.75' fill='%23fff' fill-opacity='0.71'/><circle cx='127.6' cy='100.4' r='0.82' fill='%23fff' fill-opacity='0.92'/><circle cx='104.3' cy='146.1' r='0.43' fill='%23fff' fill-opacity='0.77'/><circle cx='142.4' cy='218.5' r='0.81' fill='%23fff' fill-opacity='0.52'/><circle cx='84.9' cy='147.1' r='0.41' fill='%23fff' fill-opacity='0.63'/><circle cx='37.0' cy='25.8' r='0.43' fill='%23fff' fill-opacity='0.81'/><circle cx='28.5' cy='54.5' r='0.60' fill='%23fff' fill-opacity='0.87'/><circle cx='17.7' cy='98.8' r='0.67' fill='%23fff' fill-opacity='0.88'/><circle cx='180.2' cy='190.1' r='0.54' fill='%23fff' fill-opacity='0.60'/><circle cx='78.9' cy='194.5' r='0.88' fill='%23fff' fill-opacity='0.44'/><circle cx='38.8' cy='51.0' r='0.52' fill='%23fff' fill-opacity='0.64'/></svg>") 0 0 / 220px 220px,
+    linear-gradient(180deg, rgba(9, 15, 34, 0.62) 0%, rgba(17, 29, 62, 0.5) 62%, rgba(46, 74, 128, 0.42) 100%);
+  border: 1px solid rgba(220, 232, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -24px rgba(2, 6, 18, 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
 .merch-cta-zone .merch-cta .c1, .merch-cta-zone .merch-cta .c2 { display: none; } /* the bear takes their place */
-.mbear { position: relative; z-index: 2; display: flex; justify-content: center; pointer-events: none; margin-bottom: calc(var(--bh) * -0.05); }
-.mbear img { display: block; width: var(--bw); height: auto; transform-origin: 50% 100%; }
-.mbear-shadow { position: absolute; left: 50%; bottom: 1%; width: calc(var(--bw) * 0.6); height: 22px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 8, 20, 0.6), rgba(4, 8, 20, 0)); }
+.mbear { position: absolute; z-index: 2; top: var(--s5); left: 50%; transform: translateX(-50%); pointer-events: none; }
+.mbear img { display: block; width: var(--bw); height: auto; transform-origin: 50% 88%; }
 @media (prefers-reduced-motion: no-preference) {
-  .mbear img { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.97); }
-  .mbear.is-in img { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: mbear-sway 5s ease-in-out 1.2s infinite; }
-  .mbear .mbear-shadow { opacity: 0; }
-  .mbear.is-in .mbear-shadow { opacity: 1; transition: opacity 0.9s ease-out 0.2s; }
+  .mbear img { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.97); }
+  .mbear.is-in img { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); animation: mbear-float 5s ease-in-out 1.2s infinite; }
 }
-@keyframes mbear-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2.2deg); } 70% { transform: rotate(2.2deg); } }
-@keyframes mbear-hop { 0%, 100% { transform: none; } 40% { transform: translate3d(0, -16px, 0) rotate(-2deg); } 70% { transform: translate3d(0, 2px, 0); } }
+/* The iceberg floats: a slow bob and a slight rock, not a dance. */
+@keyframes mbear-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0); } 30% { transform: translate3d(0, -4px, 0) rotate(-1.2deg); } 70% { transform: translate3d(0, 2px, 0) rotate(1.2deg); } }
 @media (min-width: 901px) {
-  .merch-cta-zone { --bw: 300px; }
-  .merch-cta-zone .merch-cta { padding-right: calc(var(--bw) + var(--s6)); }
-  .mbear { position: absolute; right: 2%; bottom: 18px; margin: 0; }
-  .mbear img { pointer-events: auto; }
+  .merch-cta-zone { --bw: 210px; }
+  .merch-cta-zone .merch-cta { padding-top: var(--s8); padding-right: calc(var(--bw) + var(--s7)); }
+  .mbear { top: auto; left: auto; transform: none; right: 5%; bottom: 0; }
 }
-@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .mbear.is-in img:hover { animation: mbear-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-transparency: reduce) {
+  .merch-cta-zone .merch-cta { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: #131d3a; }
 }
