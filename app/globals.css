@@ -1648,6 +1648,10 @@ body:has(.merch-bg) main { font-family: "Montserrat", system-ui, sans-serif; fon
 /* Nothing on this page may widen it sideways (the leaning bear and the sparkles sit near the edge;
    phones let people slide into the extra width). clip, unlike hidden, keeps position: sticky working. */
 body:has(.merch-bg) main { overflow-x: clip; }
+/* The constellation layers start hidden: before the page's script runs (2 to 3 s on a slow load)
+   they showed at full strength behind the opening, then vanished (Mahmud's recording, 27 Dec 2026).
+   MerchShow then sets their opacity from the opening's fade. */
+@media (prefers-reduced-motion: no-preference) { html.motion .mshow .mrise-layer { opacity: 0; } }
 body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 
 .merch-kicker { margin: 0; color: var(--m-sand); font-weight: 800; font-size: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; }

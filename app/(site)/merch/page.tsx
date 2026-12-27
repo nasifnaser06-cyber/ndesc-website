@@ -125,7 +125,7 @@ export default async function Merch() {
             Hoodie
             {/* The polar bear leaning on the word (Mahmud, 27 Dec 2026). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mhero-lean" src={`${bp}/merch/bear-lean-640.webp`} srcSet={`${bp}/merch/bear-lean-360.webp 360w, ${bp}/merch/bear-lean-640.webp 640w`} sizes="(min-width: 901px) 15rem, 30vw" width={640} height={982} alt="" aria-hidden="true" decoding="async" fetchPriority="low" />
+            <img className="mhero-lean" src={`${bp}/merch/bear-lean-640.webp`} srcSet={`${bp}/merch/bear-lean-360.webp 360w, ${bp}/merch/bear-lean-640.webp 640w`} sizes="(min-width: 901px) 15rem, 30vw" width={640} height={982} alt="" aria-hidden="true" decoding="async" fetchPriority="high" />
           </span>
         </h1>
         <p className="mhero-lead">{merch.lead}</p>
