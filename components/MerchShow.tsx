@@ -139,7 +139,6 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       const g = lines.current[n];
       return {
         lines: g ? Array.from(g.querySelectorAll("line")) : [],
-        rings: g ? Array.from(g.querySelectorAll(".ring")) : [],
         dots: g ? Array.from(g.querySelectorAll(".dot")) : [],
       };
     });
@@ -223,9 +222,6 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
           line.setAttribute("x1", bx.toFixed(1)); line.setAttribute("y1", by.toFixed(1));
           line.setAttribute("x2", (bx + (ex - bx) * d).toFixed(1)); line.setAttribute("y2", (by + (ey - by) * d).toFixed(1));
         });
-        mk.rings.forEach((ring) => {
-          ring.setAttribute("cx", ax.toFixed(1)); ring.setAttribute("cy", ay.toFixed(1)); ring.setAttribute("r", Math.max(0, r * d).toFixed(1));
-        });
         mk.dots.forEach((dot, j) => {
           dot.setAttribute("cx", ax.toFixed(1)); dot.setAttribute("cy", ay.toFixed(1)); dot.setAttribute("r", ((j === 0 ? 8 : 5) * d).toFixed(1));
         });
@@ -306,10 +302,10 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
             <g key={c.key} ref={(g) => { lines.current[n] = g; }}>
               <line className="under" />
               <line className="top" />
-              {c.ring > 0 && <circle className="ring under" r="0" />}
-              {c.ring > 0 && <circle className="ring top" r="0" />}
-              <circle className="dot under" r="0" />
-              <circle className="dot top" r="0" />
+              {/* Map and emblem: a straight line that stops at the edge of the print, no ring or dot
+                  (Mahmud, 27 Dec 2026). The other details keep a small dot where the line lands. */}
+              {c.ring === 0 && <circle className="dot under" r="0" />}
+              {c.ring === 0 && <circle className="dot top" r="0" />}
             </g>
           ))}
         </svg>
