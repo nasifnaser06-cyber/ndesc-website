@@ -1858,3 +1858,34 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   .mbar { background: #10172a; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .merch-card, .merch-cta, .merch-table-wrap, .mstory-card { background: #1c2847; }
 }
+
+/* "See the hoodie" picture gallery (Mahmud, 27 Dec 2026): full screen, swipe left and right. */
+html.mgal-lock { overflow: hidden; }
+.mgal { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #151e35; color: var(--starlight, #eef1f6); display: none; }
+.mgal[open] { display: flex; flex-direction: column; }
+.mgal::backdrop { background: rgba(10, 15, 30, 0.6); }
+.mgal-top { display: flex; align-items: center; justify-content: space-between; padding: max(env(safe-area-inset-top), 0.75rem) 1rem 0.25rem 1.25rem; }
+.mgal-count { margin: 0; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.12em; color: var(--haze); font-variant-numeric: tabular-nums; }
+.mgal-close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: inherit; cursor: pointer; }
+.mgal-close:active { transform: scale(0.97); }
+.mgal-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; outline: none; }
+.mgal-track::-webkit-scrollbar { display: none; }
+.mgal-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 0.5rem 1.25rem; min-width: 0; }
+.mgal-slide img { display: block; width: auto; height: auto; max-width: min(100%, 620px); max-height: calc(100% - 3rem); object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.mgal-slide.is-close img { max-width: min(100%, 480px); border-radius: 18px; }
+.mgal-slide figcaption { font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--m-sand, #d9c3ab); text-align: center; }
+.mgal-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.5rem 1rem max(env(safe-area-inset-bottom), 1rem); }
+.mgal-arrow { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid rgba(217, 195, 171, 0.5); border-radius: 50%; background: transparent; color: var(--m-sand, #d9c3ab); cursor: pointer; }
+.mgal-arrow:disabled { opacity: 0.3; cursor: default; }
+.mgal-arrow:not(:disabled):active { transform: scale(0.97); }
+.mgal-dots { display: flex; }
+.mgal-dot { width: 28px; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.mgal-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(217, 195, 171, 0.35); transition: background-color 0.2s, transform 0.2s; }
+.mgal-dot.is-on::after { background: var(--m-sand, #d9c3ab); transform: scale(1.25); }
+@media (hover: hover) and (pointer: fine) { .mgal-arrow:not(:disabled):hover, .mgal-close:hover { background: rgba(217, 195, 171, 0.14); } }
+@media (prefers-reduced-motion: no-preference) {
+  .mgal[open] { animation: mgal-in 0.24s cubic-bezier(0.23, 1, 0.32, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .mgal[open] { animation: mgal-fade 0.15s ease-out; } }
+@keyframes mgal-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes mgal-fade { from { opacity: 0; } to { opacity: 1; } }
