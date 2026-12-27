@@ -49,23 +49,6 @@ export default async function Home() {
               <Link className="btn btn-secondary" href={path(lang, "/about")}>{"Learn more about us"}</Link>
             </div>
           </div>
-          <div className="sky-media">
-            {/* Club members with their telescope at Notre Dame College (Mahmud, 27 Nov 2026). */}
-            <figure className="photo-figure">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="home-photo"
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/home/club-telescope-1280.webp`}
-                srcSet={[640, 960, 1280, 1920].map((w) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/home/club-telescope-${w}.webp ${w}w`).join(", ")}
-                sizes="(min-width: 1280px) 590px, (min-width: 900px) 45vw, 100vw"
-                alt={"The NDESC organizers for 2026-27 in college uniform with a teacher and the club telescope in the college courtyard"}
-                width={4096}
-                height={2830}
-                fetchPriority="high"
-              />
-              <figcaption>{"NDESC Organizers 2026-27"}</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
