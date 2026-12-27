@@ -181,7 +181,7 @@ export default async function Merch() {
       <section className="wrap merch-section merch-order" aria-labelledby="h-order">
         <MerchStars stars={[[99, 8, 20], [-3, 46, 26], [102, 70, 14], [3, 96, 16]]} />
         <div className="merch-card">
-          <h2 id="h-order" className="merch-h2">How to pre-order</h2>
+          <h2 id="h-order" className="merch-h2">How to order</h2>
           <ol className="merch-steps">
             {merch.howTo.map((s) => (
               <li key={s}>{s}</li>
