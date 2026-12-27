@@ -8,6 +8,7 @@ import MerchShow from "@/components/MerchShow";
 import MerchBar from "@/components/MerchBar";
 import MerchCue from "@/components/MerchCue";
 import MerchBear from "@/components/MerchBear";
+import MerchStars from "@/components/MerchStars";
 
 // ndesc.com/merch: the NDESC Exclusive Hoodie pre-order page.
 // Option C, the star map story (Mahmud, 26 Dec 2026): the 1992 star map draws itself, the hoodie
@@ -75,9 +76,13 @@ function NearLayer() {
 /** The poster's four-point sparkle. */
 function Sparkle({ className, size }: { className: string; size: number }) {
   return (
-    <svg className={`merch-sparkle ${className}`} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z" />
-    </svg>
+    // An HTML wrapper carries the animation: twinkling an SVG element itself repaints every frame,
+    // a span's transform and opacity run on the compositor.
+    <span className={`merch-sparkle ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 24 24" width={size} height={size}>
+        <path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z" />
+      </svg>
+    </span>
   );
 }
 
@@ -142,6 +147,7 @@ export default async function Merch() {
       />
 
       <section id="sizes" className="wrap merch-section" aria-labelledby="h-sizes">
+        <MerchStars stars={[[-3, 12, 22], [101, 30, 16], [97, 84, 26], [-1, 78, 14]]} />
         <h2 id="h-sizes" className="merch-h2">Size chart</h2>
         <p className="merch-muted">All measurements are in inches. The hoodie has a semi-boxy fit with dropped shoulders.</p>
         <div className="merch-table-wrap">
@@ -173,6 +179,7 @@ export default async function Merch() {
       </section>
 
       <section className="wrap merch-section merch-order" aria-labelledby="h-order">
+        <MerchStars stars={[[99, 8, 20], [-3, 46, 26], [102, 70, 14], [3, 96, 16]]} />
         <div className="merch-card">
           <h2 id="h-order" className="merch-h2">Who can order</h2>
           <ul className="merch-who">
@@ -184,17 +191,10 @@ export default async function Merch() {
             ))}
           </ul>
         </div>
-        <div className="merch-card">
-          <h2 className="merch-h2">How to pre-order</h2>
-          <ol className="merch-steps">
-            {merch.howTo.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </div>
       </section>
 
       <section className="wrap merch-section" aria-labelledby="h-cta">
+        <MerchStars stars={[[-2, 6, 18], [100, 18, 24], [-4, 64, 28], [98, 96, 16], [44, -4, 12]]} />
         <div className="merch-cta-zone">
         <MerchBear />
         <div className="merch-cta">

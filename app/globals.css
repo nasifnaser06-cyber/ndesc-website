@@ -1671,7 +1671,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--m-white); }
 .merch-btn { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-inline: var(--s6); }
 .merch-btn:hover { background: var(--m-sand-light); border-color: var(--m-sand-light); color: var(--m-ink); }
-.merch-sparkle { position: absolute; fill: var(--m-sand, #d9c3ab); }
+.merch-sparkle { position: absolute; display: block; line-height: 0; fill: var(--m-sand, #d9c3ab); }
+.merch-sparkle svg { display: block; }
 @keyframes merch-twinkle { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: 0.4; transform: scale(0.72) rotate(20deg); } }
 @media (prefers-reduced-motion: no-preference) {
   .merch-sparkle { animation: merch-twinkle 3.2s ease-in-out infinite; transform-origin: center; }
@@ -1683,7 +1684,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 /* 1. Opening: the star map draws itself. Lines trace from the centre outwards (each path's --d),
    the ring draws round from the top, then the real artwork fades in over the lines so the
    end state is the exact print. Without the `motion` class the artwork simply shows. */
-.mhero { min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding-block: var(--s4) 6rem; }
+.mhero { transform-origin: 50% 30%; min-height: calc(100svh - 4.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding-block: var(--s4) 6rem; }
 .mhero-map { position: relative; width: min(22.1rem, 62.9vw, 32.3svh); /* 85% of the first size (Mahmud, 27 Dec 2026) */ aspect-ratio: 1; margin-bottom: var(--s2); }
 /* The drawn lines are the finished map: nothing is swapped in after the drawing (Mahmud, 27 Dec 2026). */
 .mmap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1760,7 +1761,8 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
    MerchShow.tsx works out every frame from the scroll position (so it reverses on scroll up) and
    writes transforms and opacity; these rules only lay things out. The pinned version needs the
    site's `motion` class and no reduced-motion setting; otherwise it is a still picture with cards. */
-.mhero { transform-origin: 50% 30%; } /* drift and fade set directly by MerchShow (no inherited CSS variables) */
+.mhero { position: relative; z-index: 2; } /* above the show, which starts under it */
+@media (prefers-reduced-motion: no-preference) { html.motion .mhero { will-change: transform, opacity; } } /* its drift is scaled on the compositor, not repainted (the leaning bear has a drop-shadow filter) */ /* drift and fade set directly by MerchShow (no inherited CSS variables) */
 .mrise-layer { position: absolute; left: 0; right: 0; top: -10%; width: 100%; height: 135%; pointer-events: none; }
 .mrise-near { opacity: 0.9; }
 .mrise-map path { fill: none; stroke: #d9c3ab; stroke-width: 7; stroke-linecap: round; opacity: 0.13; }
@@ -1791,7 +1793,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mshow { height: 633svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1 */
+  html.motion .mshow { height: 633svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
   html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: calc(min(36rem, 40vw) * var(--zmax, 2.8)); will-change: transform, opacity; }
   html.motion .mshow-front { display: block; opacity: 0; }
@@ -1809,7 +1811,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
-  html.motion .mshow { height: 633svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1 */
+  html.motion .mshow { height: 633svh; margin-top: -55svh; } /* (TOTAL + 1) screens: 7.1 x 0.75 + 1. Starts 55svh under the opening so the hoodie follows it straight away (27 Dec 2026). */
   html.motion .mshow-cam { width: calc(min(78vw, 40svh) * var(--zmax, 2.8)); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
@@ -1832,7 +1834,19 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 @keyframes mpress { 0% { transform: scale(0.9); } 100% { transform: none; } }
 
 /* 4. The rest: size chart, who can order, how to pre-order, last call. */
-.merch-section { padding-block: var(--s7); display: flex; flex-direction: column; gap: var(--s5); }
+.merch-section { position: relative; padding-block: var(--s7); display: flex; flex-direction: column; gap: var(--s5); }
+/* Sparkles over the page (components/MerchStars.tsx). In the section margins; never on text. */
+.msp-field { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.msp { position: absolute; display: block; line-height: 0; fill: var(--m-sand, #d9c3ab); transform: translate(-50%, -50%); }
+.msp svg { display: block; }
+@media (max-width: 760px) { .msp-field .msp:nth-child(n + 4) { display: none; } } /* fewer on phones */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .msp { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-30deg); }
+  html.motion .msp-field.is-in .msp { animation: msp-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.28s) forwards, msp-twinkle var(--tw, 3.4s) ease-in-out calc(var(--i) * 0.28s + 0.6s) infinite; }
+}
+@keyframes msp-pop { to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); } }
+@keyframes msp-twinkle { 0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); } 50% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.7) rotate(18deg); } }
+.merch-section > :not(.msp-field) { position: relative; z-index: 1; }
 .merch-price { margin: var(--s2) 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3); }
 .merch-price strong { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; color: var(--m-white); line-height: 1; }
 .merch-price span { color: var(--haze); font-size: 0.9375rem; }
@@ -1850,7 +1864,9 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-table th + th, .merch-table th + td, .merch-table td + td { border-left: 1px solid var(--line); }
 .merch-table thead th + th { border-left-color: rgba(15, 30, 54, 0.22); }
 .merch-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
-.merch-order { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.merch-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+/* One card now (How to pre-order removed, Mahmud 27 Dec 2026): on wide screens its three groups sit in a row. */
+@media (min-width: 761px) { .merch-order .merch-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); } }
 .merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
 .merch-who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
