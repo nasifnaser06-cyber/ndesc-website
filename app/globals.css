@@ -1753,9 +1753,6 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   html.motion .mshow-lines line { stroke-linecap: round; }
   html.motion .mshow-lines line.under { stroke: #0c1326; stroke-width: 5; opacity: 0.75; }
   html.motion .mshow-lines line.top { stroke: #ffffff; stroke-width: 2; }
-  html.motion .mshow-lines .ring { fill: none; }
-  html.motion .mshow-lines .ring.under { stroke: #0c1326; stroke-width: 5.5; opacity: 0.75; }
-  html.motion .mshow-lines .ring.top { stroke: #ffffff; stroke-width: 2.5; stroke-dasharray: 9 7; }
   html.motion .mshow-lines .dot.under { fill: #0c1326; opacity: 0.8; }
   html.motion .mshow-lines .dot.top { fill: #ffffff; }
   html.motion .mshow-copy, html.motion .mshow-box { position: absolute; z-index: 3; left: max(5vw, (100vw - var(--wrap)) / 2); top: 50%; width: min(26rem, 34vw); margin-top: -7rem; opacity: 0; text-align: left; align-items: flex-start; }
