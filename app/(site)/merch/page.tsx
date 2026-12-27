@@ -109,7 +109,6 @@ export default async function Merch() {
           </svg>
         </div>
         <p className="mhero-date">
-          <span>{merch.coords}</span>
           <span>{merch.date}</span>
         </p>
         <h1 id="h-merch" className="merch-title mhero-t">

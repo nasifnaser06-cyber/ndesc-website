@@ -26,7 +26,6 @@ export const merch = {
   fit: ["Semi-boxy fit", "Drop shoulder"],
   price: "৳750",
   priceNote: "750 taka per hoodie",
-  coords: "23° 42′ 37″ N, 90° 24′ 27″ E",
   date: "28 October 1992",
   /** The scroll story: the hoodie turns from back to front, then close-ups. */
   steps: [
@@ -35,7 +34,6 @@ export const merch = {
       kicker: "On the back",
       title: "The sky on 28 October 1992",
       text: "Notre Dame Eco and Space Club was founded on 28 October 1992. The back print is the exact star map of the sky above Notre Dame College on that day.",
-      note: "23° 42′ 37″ N, 90° 24′ 27″ E",
     },
     {
       frame: "front",
@@ -83,14 +81,14 @@ export const merch = {
   ] as MerchSize[],
   who: [
     { title: "Current students", text: "Batch 28 and Batch 27." },
-    { title: "Alumni", text: "Batch 26 and earlier. Add a delivery address on the form." },
-    { title: "Faculty and relatives of students", text: "Add a delivery address on the form." },
+    { title: "Alumni", text: "Batch 26 and earlier." },
+    { title: "Non-students", text: "Faculty and relatives of students." },
   ],
   howTo: [
     "Find your size in the chart above.",
     "Press Pre-order to open the form.",
     "Fill in your name, student status, WhatsApp number and phone number.",
-    "Alumni and non-students add a delivery address. Pick your size and submit the form.",
+    "Pick your size and submit the form.",
   ],
 };
 
@@ -120,7 +118,6 @@ export const merchCallouts: MerchCallout[] = [
     kicker: "On the back",
     title: "The sky on 28 October 1992",
     text: "The exact star map of the sky above Notre Dame College on the day the club was founded.",
-    note: "23° 42′ 37″ N, 90° 24′ 27″ E",
   },
   {
     key: "emblem",
