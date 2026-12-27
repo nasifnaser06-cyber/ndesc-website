@@ -15,6 +15,7 @@ import MerchBear from "@/components/MerchBear";
 // Navy and sand from the hoodie poster. The page brings its own backdrop; SiteBg steps aside here.
 // The opening and the story are divs, not sections, so the site-wide section intros leave them alone.
 
+const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const title = "Exclusive Hoodie";
 const lead = "The first NDESC hoodie: the star map of the sky the day the club was founded, on 360+ GSM fleece. Pre-order for 750 taka.";
 
@@ -114,7 +115,13 @@ export default async function Merch() {
         </p>
         </div>
         <h1 id="h-merch" className="merch-title mhero-t">
-          <span>Exclusive</span> Hoodie
+          <span>Exclusive</span>{" "}
+          <span className="mhero-word">
+            Hoodie
+            {/* The polar bear leaning on the word (Mahmud, 27 Dec 2026). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mhero-lean" src={`${bp}/merch/bear-lean-640.webp`} srcSet={`${bp}/merch/bear-lean-360.webp 360w, ${bp}/merch/bear-lean-640.webp 640w`} sizes="(min-width: 901px) 15rem, 30vw" width={640} height={982} alt="" aria-hidden="true" decoding="async" fetchPriority="low" />
+          </span>
         </h1>
         <p className="mhero-lead">{merch.lead}</p>
         <p className="mhero-price">{merch.price}</p>

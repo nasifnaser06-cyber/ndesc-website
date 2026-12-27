@@ -1652,6 +1652,18 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-muted { color: var(--haze); }
 .merch-title { margin: 0; font-family: "Montserrat", system-ui, sans-serif; font-weight: 800; text-transform: uppercase; color: var(--m-sand); font-size: clamp(3.25rem, 8vw, 5rem); line-height: 0.92; letter-spacing: 0.01em; }
 .merch-title span { display: block; font-size: 0.36em; letter-spacing: 0.06em; color: var(--m-white); margin-bottom: 0.18em; }
+/* The polar bear leaning on HOODIE (Mahmud, 27 Dec 2026). His forearm rests on the top of the last
+   letter: the underside of the sleeve is 33.3% down the picture, the elbow at its left edge, and he
+   is 1.534 times as tall as wide (--lw is his width). --cap is where the capitals start.
+   Phones: the word moves left so word and bear are centred together, and the lead starts below
+   his feet. Computers: see the desktop block (bigger word, lead no wider than the word). */
+.merch-title .mhero-word { display: inline-block; position: relative; font-size: 1em; letter-spacing: inherit; color: inherit; margin: 0 calc(var(--lw) * 0.94) 0 0; --lw: 1.6em; --cap: 0.15em; }
+.mhero-lean { position: absolute; z-index: 2; left: calc(100% - var(--lw) * 0.06); top: calc(var(--cap) - var(--lw) * 1.534 * 0.333); width: var(--lw); height: auto; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(4, 8, 20, 0.45)); }
+.mhero-t { margin-bottom: calc(var(--lean-drop, 0.78em)); }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .mhero-lean { opacity: 0; transform: translate3d(0.6em, 0.15em, 0) rotate(5deg); transform-origin: 20% 34%; animation: mlean-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards; }
+}
+@keyframes mlean-in { to { opacity: 1; transform: none; } }
 .merch-tag { background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 1rem; }
 .merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--m-white); }
 .merch-btn { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-inline: var(--s6); }
@@ -1703,6 +1715,12 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   .mhero-tags { justify-content: flex-start; }
   .mhero-cue { align-items: flex-start; margin-top: var(--s3); }
   .mhero { transform-origin: 30% 40%; }
+  /* the bear: a bigger word, and a lead no wider than the word, so he never covers the text */
+  .mhero { --tf: clamp(4.75rem, 6.6vw, 6.25rem); }
+  .mhero .merch-title { font-size: var(--tf); }
+  .merch-title .mhero-word { --lw: 1.8em; margin-right: 0; }
+  .mhero-t { margin-bottom: 0; }
+  .mhero-lead { max-width: calc(var(--tf) * 4.7); font-size: max(0.75rem, calc(var(--tf) * 0.157)); text-wrap: balance; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
