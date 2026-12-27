@@ -1674,6 +1674,10 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
   html.motion .mhero-lean { opacity: 0; transform: translate3d(0.6em, 0.15em, 0) rotate(5deg); transform-origin: 20% 34%; animation: mlean-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards; }
 }
 @keyframes mlean-in { to { opacity: 1; transform: none; } }
+/* Phones and tablets: the bear's body touches the E (Mahmud, 27 Dec 2026: the gap looked odd).
+   His torso starts about 27% into the picture, so he moves left by that much less the old 6%;
+   his forearm now lies further across the top of the E. Desktop keeps its approved spot. */
+@media (max-width: 900px) { .mhero-lean { left: calc(100% - var(--lw) * 0.28); } }
 .merch-tag { background: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 1rem; }
 .merch-stock { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.125rem; color: var(--m-white); }
 .merch-btn { background: var(--m-sand); border-color: var(--m-sand); color: var(--m-ink); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding-inline: var(--s6); }
@@ -1872,7 +1876,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .merch-table thead th + th { border-left-color: rgba(15, 30, 54, 0.22); }
 .merch-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
 .merch-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-/* One card: How to pre-order (Who can order removed, Mahmud 27 Dec 2026). On wide screens its four steps sit in two columns. */
+/* One card: How to order (Who can order removed, Mahmud 27 Dec 2026). On wide screens its four steps sit in two columns. */
 @media (min-width: 761px) { .merch-order .merch-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s6); } }
 .merch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); border-radius: 18px; background: var(--m-raised); border: 1px solid var(--line); }
 .merch-card .merch-h2 { font-size: clamp(1.25rem, 2.4vw, 1.625rem); }
