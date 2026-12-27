@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "See the hoodie" in the merch opening (Mahmud, 27 Dec 2026). A tap glides the page down to the
+ * "Keep scrolling ↓" in the merch opening (was "See the hoodie"; renamed by Mahmud, 27 Dec 2026). A tap glides the page down to the
  * first picture of the scroll show: the back of the hoodie, landed, with "The back print" text
  * beside it. The glide is slow enough (about 2.2s, eased in and out) for the visitor to watch the
  * hoodie rise on the way. Touching, scrolling or pressing a key during the glide stops it there.
@@ -47,8 +47,7 @@ export default function MerchCue() {
 
   return (
     <a className="mhero-cue" href="#story" onClick={go}>
-      See the hoodie
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+      Keep scrolling <span className="mhero-cue-arrow" aria-hidden="true">↓</span>
     </a>
   );
 }
