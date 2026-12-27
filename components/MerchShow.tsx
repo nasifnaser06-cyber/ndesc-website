@@ -29,7 +29,7 @@ const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
  * scrolling. Keep the section height in globals.css at (TOTAL + 1) screens.
  */
 const K = 0.75;
-const TOTAL = 7.1 * K; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
+const TOTAL = 7.4 * K; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
 /**
  * The hoodie is laid out at its largest zoom and scaled down, never up (Mahmud, 27 Dec 2026: it
  * looked soft when zoomed). A layer promoted for transforms is drawn once at its laid-out size, so
@@ -46,8 +46,11 @@ const IMG_W = 2000;
  * rises from below the stage, tilted, and lands upright with a strong ease-out, like the first
  * arrival. Times in screens; the camera holds still at the whole-hoodie pose meanwhile.
  */
-const OUT: [number, number] = [2.8 * K, 3.0 * K];
-const IN: [number, number] = [3.0 * K, 3.5 * K];
+// Slowed down (Mahmud, 27 Dec 2026: the back-to-front change felt too fast): the back takes 0.35
+// screens to leave and the front 0.7 to arrive (were 0.2 and 0.5), starting just before the back
+// is gone. Everything after is 0.3 later.
+const OUT: [number, number] = [2.8 * K, 3.15 * K];
+const IN: [number, number] = [3.1 * K, 3.8 * K];
 
 type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; o?: number };
 
@@ -67,13 +70,13 @@ function keys(phone: boolean): Key[] {
     { t: 2.4 * K, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
     { t: 2.8 * K, a: C, to: look, s: 1, rz: 0 },
     { t: IN[1], a: C, to: look, s: 1, rz: 0 }, // back out, front in (OUT and IN above)
-    { t: 3.98 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
-    { t: 4.46 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
-    { t: 4.94 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
-    { t: 5.42 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
-    { t: 5.9 * K, a: C, to: look, s: 1.05, rz: 0 },
-    { t: 6.38 * K, a: C, to: look, s: 1.05, rz: 0 },
-    { t: 7.1 * K, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
+    { t: 4.28 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 4.76 * K, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 5.24 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 5.72 * K, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 6.2 * K, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 6.68 * K, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 7.4 * K, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
   ];
 }
 
@@ -81,9 +84,9 @@ function keys(phone: boolean): Key[] {
 const WINDOWS: Record<string, [number, number, number, number]> = {
   copy: [0.58 * K, 0.8 * K, 1.28 * K, 1.52 * K],
   map: [1.84 * K, 2.08 * K, 2.4 * K, 2.64 * K],
-  emblem: [3.9 * K, 4.14 * K, 4.46 * K, 4.7 * K],
-  fleece: [4.86 * K, 5.1 * K, 5.42 * K, 5.66 * K],
-  fit: [5.9 * K, 6.14 * K, 6.38 * K, 6.62 * K],
+  emblem: [4.2 * K, 4.44 * K, 4.76 * K, 5.0 * K],
+  fleece: [5.16 * K, 5.4 * K, 5.72 * K, 5.96 * K],
+  fit: [6.2 * K, 6.44 * K, 6.68 * K, 6.92 * K],
 };
 
 // Sine in-out: every move starts and ends softly with an even middle (cubic peaked at 3x the average speed).
