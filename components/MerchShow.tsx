@@ -11,8 +11,9 @@ import { merch, merchCallouts } from "@/content/merch";
  *      upright and lands beside "Wear the night the club was born" (after @edgedotdesign's
  *      parallax reference). Star layers behind move at different speeds.
  *   2. The hoodie grows and the camera moves to the star map; a box points at it.
- *   3. Zoom out, the hoodie turns round to the front (a scroll-scrubbed image sequence), zoom
- *      to the emblem over the heart; box.
+ *   3. Zoom out; the back lifts away and fades, then the front rises in from the bottom edge,
+ *      tilted, and settles upright, the same way the hoodie first arrived (Mahmud, 27 Dec 2026:
+ *      no turn). Zoom to the emblem over the heart; box.
  *   4. Zoom to the fleece; box about 360+ GSM.
  *   5. Zoom out to the whole hoodie; box points at the dropped shoulder.
  *   6. The hoodie shrinks away and the page carries on (size chart and the rest).
@@ -22,20 +23,18 @@ import { merch, merchCallouts } from "@/content/merch";
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const RATIO = 1212 / 1000; // the hoodie box has the front picture's shape
-const TOTAL = 6.8; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
+const TOTAL = 7.1; // screens of scrolling while the stage is pinned (section height = TOTAL + 1 screens)
 
 /**
- * The turn from back to front is a 36-frame image sequence drawn on a canvas, one frame per
- * scroll position, like Apple's product pages (Mahmud, 27 Dec 2026). The frames come from a Gemini
- * turntable video that starts on the real back picture: back to side from one part of the clip,
- * side to front from a later part (mirrored, because the model wobbled in between), cut out and
- * lined up by image registration on the real back. The real back and front pictures sit at the two
- * ends and swap in instantly (no see-through blends).
+ * Back to front (Mahmud, 27 Dec 2026, replacing the turntable): the back face drifts up,
+ * shrinks and fades (ease-in, so it leaves quickly), and once it is nearly gone the front face
+ * rises from below the stage, tilted, and lands upright with a strong ease-out, like the first
+ * arrival. Times in screens; the camera holds still at the whole-hoodie pose meanwhile.
  */
-const SEQ = 36;
-const seqSrc = (i: number) => `${bp}/merch/turn/t-${String(i).padStart(2, "0")}.webp`;
+const OUT: [number, number] = [2.8, 3.0];
+const IN: [number, number] = [3.0, 3.5];
 
-type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; flip: number; o?: number };
+type Key = { t: number; a: [number, number]; to: [number, number]; s: number; rz: number; o?: number };
 
 /** Camera keyframes: put spot `a` of the hoodie box at `to` (fractions of the stage), scaled `s`. */
 function keys(phone: boolean): Key[] {
@@ -44,20 +43,20 @@ function keys(phone: boolean): Key[] {
   const C: [number, number] = [0.5, 0.5];
   const [map, emblem, fleece, fit] = merchCallouts;
   return [
-    { t: 0, a: C, to: [land[0], land[1] + (phone ? 0.62 : 0.7)], s: phone ? 0.86 : 0.8, rz: phone ? -16 : -24, flip: 0 },
-    { t: 0.96, a: C, to: land, s: 1, rz: 0, flip: 0 },
-    { t: 1.28, a: C, to: land, s: 1, rz: 0, flip: 0 },
-    { t: 1.92, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
-    { t: 2.4, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0, flip: 0 },
-    { t: 2.8, a: C, to: look, s: 1, rz: 0, flip: 0 },
-    { t: 3.2, a: C, to: look, s: 1, rz: 0, flip: 1 }, // the turn: 36 frames over 0.4 screens
-    { t: 3.68, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
-    { t: 4.16, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0, flip: 1 },
-    { t: 4.64, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0, flip: 1 },
-    { t: 5.12, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0, flip: 1 },
-    { t: 5.6, a: C, to: look, s: 1.05, rz: 0, flip: 1 },
-    { t: 6.08, a: C, to: look, s: 1.05, rz: 0, flip: 1 },
-    { t: 6.8, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, flip: 1, o: 0 },
+    { t: 0, a: C, to: [land[0], land[1] + (phone ? 0.62 : 0.7)], s: phone ? 0.86 : 0.8, rz: phone ? -16 : -24 },
+    { t: 0.96, a: C, to: land, s: 1, rz: 0 },
+    { t: 1.28, a: C, to: land, s: 1, rz: 0 },
+    { t: 1.92, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
+    { t: 2.4, a: map.anchor, to: look, s: phone ? 1.7 : 1.9, rz: 0 },
+    { t: 2.8, a: C, to: look, s: 1, rz: 0 },
+    { t: IN[1], a: C, to: look, s: 1, rz: 0 }, // back out, front in (OUT and IN above)
+    { t: 3.98, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 4.46, a: emblem.anchor, to: look, s: phone ? 2.6 : 2.7, rz: 0 },
+    { t: 4.94, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 5.42, a: fleece.anchor, to: look, s: phone ? 2.0 : 2.2, rz: 0 },
+    { t: 5.9, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 6.38, a: C, to: look, s: 1.05, rz: 0 },
+    { t: 7.1, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
   ];
 }
 
@@ -65,13 +64,15 @@ function keys(phone: boolean): Key[] {
 const WINDOWS: Record<string, [number, number, number, number]> = {
   copy: [0.72, 0.96, 1.28, 1.52],
   map: [1.84, 2.08, 2.4, 2.64],
-  emblem: [3.6, 3.84, 4.16, 4.4],
-  fleece: [4.56, 4.8, 5.12, 5.36],
-  fit: [5.6, 5.84, 6.08, 6.32],
+  emblem: [3.9, 4.14, 4.46, 4.7],
+  fleece: [4.86, 5.1, 5.42, 5.66],
+  fit: [5.9, 6.14, 6.38, 6.62],
 };
 
 // Sine in-out: every move starts and ends softly with an even middle (cubic peaked at 3x the average speed).
 const ease = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+const easeIn = (t: number) => t * t * t; // the back leaving: slow start, quick exit
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 4); // the front landing: fast in, long soft settle
 const ramp = (t: number, [a, b, c, d]: [number, number, number, number]) =>
   t <= a || t >= d ? 0 : t < b ? ease((t - a) / (b - a)) : t <= c ? 1 : 1 - ease((t - c) / (d - c));
 
@@ -83,7 +84,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
   const copy = useRef<HTMLDivElement>(null);
   const backFace = useRef<HTMLDivElement>(null);
   const frontFace = useRef<HTMLDivElement>(null);
-  const seqCanvas = useRef<HTMLCanvasElement>(null);
+  const shadow = useRef<HTMLElement>(null);
   const boxes = useRef<(HTMLLIElement | null)[]>([]);
   const lines = useRef<(SVGGElement | null)[]>([]);
 
@@ -94,43 +95,6 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionOn = () => document.documentElement.classList.contains("motion") && !reduce.matches;
     let raf = 0;
-    // The turn frames load in the background once the show is running, and are decoded once into
-    // bitmaps so each scroll step is a plain copy (drawing from an <img> can decode it again).
-    const frames: (ImageBitmap | HTMLImageElement | null)[] = Array(SEQ).fill(null);
-    let loading = false;
-    const loadFrames = () => {
-      if (loading) return;
-      loading = true;
-      for (let i = 0; i < SEQ; i++) {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = seqSrc(i);
-        img
-          .decode()
-          .then(() => (typeof createImageBitmap === "function" ? createImageBitmap(img).catch(() => img) : img))
-          .then((bmp) => { frames[i] = bmp; onScroll(); }, () => {});
-      }
-    };
-    let drawn = -1, cw = 0, chh = 0;
-    const drawFrame = (cv: HTMLCanvasElement, f: number, W: number) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.round(W * dpr), h = Math.round(W * RATIO * dpr);
-      if (w !== cw || h !== chh) { cv.width = cw = w; cv.height = chh = h; drawn = -1; }
-      // Use the nearest frame that has loaded.
-      const r = Math.round(f);
-      let n = -1;
-      for (let d = 0; d < SEQ && n < 0; d++) n = frames[r + d] ? r + d : frames[r - d] ? r - d : -1;
-      if (n < 0) return false;
-      const img = frames[n];
-      if (!img || n === drawn) return !!img;
-      const ctx = cv.getContext("2d", { alpha: true });
-      if (!ctx) return false;
-      ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      drawn = n;
-      return true;
-    };
-
     // Layout is measured once (and again on resize or when the page above changes size), never
     // inside the scroll frame: reading sizes after writing styles forces extra layout work.
     const layers = Array.from(st.querySelectorAll<HTMLElement>(".mrise-layer"));
@@ -167,7 +131,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       }
 
       const k = keys(phone);
-      const at = (q: Key) => ({ dx: q.to[0] * SW - q.a[0] * W * q.s, dy: q.to[1] * SH - q.a[1] * H * q.s, s: q.s, rz: q.rz, flip: q.flip, o: q.o ?? 1 });
+      const at = (q: Key) => ({ dx: q.to[0] * SW - q.a[0] * W * q.s, dy: q.to[1] * SH - q.a[1] * H * q.s, s: q.s, rz: q.rz, o: q.o ?? 1 });
       let i = 0;
       while (i < k.length - 2 && t > k[i + 1].t) i++;
       const A = at(k[i]), B = at(k[i + 1]);
@@ -177,22 +141,27 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
       cm.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
       cm.style.opacity = mix(A.o, B.o).toFixed(3);
       fl.style.transform = `rotateZ(${mix(A.rz, B.rz).toFixed(2)}deg)`;
-      const p = mix(A.flip, B.flip); // 0 = back facing us, 1 = front facing us
-      const bf = backFace.current, ff = frontFace.current, cv = seqCanvas.current;
-      if (bf && ff && cv) {
-        const fr = p * (SEQ - 1);
-        const ok = p > 0 && p < 1 && drawFrame(cv, fr, W);
-        if (ok) {
-          // Instant swaps at the two ends: a blend that the reader could stop on showed two hoodies at once.
-          bf.style.opacity = fr < 0.5 ? "1" : "0";
-          ff.style.opacity = fr >= SEQ - 1.5 ? "1" : "0";
-          cv.style.opacity = "1";
-        } else {
-          // Not turning, or the frames haven't loaded yet: show the real picture for this side.
-          bf.style.opacity = p < 0.5 ? "1" : "0";
-          ff.style.opacity = p < 0.5 ? "0" : "1";
-          cv.style.opacity = "0";
-        }
+      const bf = backFace.current, ff = frontFace.current, sh = shadow.current;
+      if (bf && ff && sh) {
+        // Back: drifts up 14% of its height, shrinks a little, softens and fades out (a small blur
+        // makes the fade read as the hoodie leaving rather than dimming).
+        const po = clamp((t - OUT[0]) / (OUT[1] - OUT[0]));
+        const qo = easeIn(po);
+        bf.style.opacity = (1 - qo).toFixed(3);
+        bf.style.transform = qo > 0 ? `translate3d(0, ${(-qo * 14).toFixed(2)}%, 0) scale(${(1 - qo * 0.08).toFixed(4)})` : "";
+        bf.style.filter = qo > 0.01 && qo < 1 ? `blur(${(qo * 6).toFixed(2)}px)` : "";
+        // Front: from below the stage, tilted and a little smaller, to its resting pose.
+        const ri = clamp((t - IN[0]) / (IN[1] - IN[0]));
+        const qi = easeOut(ri);
+        const rise = (phone ? 0.62 : 0.7) * SH, tilt = phone ? -16 : -24, s0 = phone ? 0.86 : 0.8;
+        ff.style.opacity = ri > 0 ? "1" : "0";
+        ff.style.transform = ri > 0 && ri < 1
+          ? `translate3d(0, ${((1 - qi) * rise).toFixed(1)}px, 0) rotate(${((1 - qi) * tilt).toFixed(2)}deg) scale(${(s0 + (1 - s0) * qi).toFixed(4)})`
+          : "";
+        // The soft shadow belongs to whichever side is showing. On the way out it goes first, so the
+        // fading back never shows a dark patch through it.
+        sh.style.opacity = (ri > 0 ? qi : 1 - clamp(po / 0.4)).toFixed(3);
+        sh.style.transform = ri > 0 ? ff.style.transform : bf.style.transform;
       }
 
       const oc = ramp(t, WINDOWS.copy);
@@ -234,12 +203,11 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         el.removeAttribute("data-ready");
         if (hero) { hero.style.transform = ""; hero.style.opacity = ""; }
         layers.forEach((l) => (l.style.transform = ""));
-        [backFace.current, frontFace.current, seqCanvas.current].forEach((e) => e && (e.style.opacity = ""));
+        [backFace.current, frontFace.current, shadow.current].forEach((e) => { if (e) { e.style.opacity = ""; e.style.transform = ""; e.style.filter = ""; } });
         shown = -1;
         return;
       }
       if (!el.hasAttribute("data-ready")) { el.setAttribute("data-ready", ""); measure(); }
-      loadFrames();
       const target = clamp((window.scrollY - geo.top) / geo.vh, 0, TOTAL);
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60; // starting from rest: one frame, not a jump
       last = now;
@@ -285,12 +253,11 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         </div>
         <div ref={cam} className="mshow-cam" aria-hidden="true">
           <div ref={flip} className="mshow-flip">
-            <i className="mshow-shadow" />
+            <i className="mshow-shadow" ref={shadow} />
             <div className="mshow-face mshow-back" ref={backFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${bp}/merch/hoodie-back-980.webp`} srcSet={`${bp}/merch/hoodie-back-500.webp 500w, ${bp}/merch/hoodie-back-980.webp 980w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={980} height={883} decoding="async" />
             </div>
-            <canvas className="mshow-seq" ref={seqCanvas} />
             <div className="mshow-face mshow-front" ref={frontFace}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${bp}/merch/hoodie-front-1000.webp`} srcSet={`${bp}/merch/hoodie-front-520.webp 520w, ${bp}/merch/hoodie-front-1000.webp 1000w`} sizes="(min-width: 900px) 70vw, 100vw" alt="" width={1000} height={1212} decoding="async" />

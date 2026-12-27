@@ -1728,11 +1728,10 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-flip { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .mshow-shadow { position: absolute; left: 4%; right: 4%; top: 16%; bottom: -5%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(4, 8, 20, 0.62), rgba(4, 8, 20, 0.34) 52%, rgba(4, 8, 20, 0) 100%); }
-.mshow-face { position: absolute; inset: 0; }
+.mshow-face { position: absolute; inset: 0; transform-origin: 50% 55%; }
 .mshow-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* The turn is a scroll-scrubbed image sequence on a canvas between the real back and front
    pictures. Without the show only the back is drawn. */
-.mshow-seq { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 .mshow-front { display: none; }
 .mshow-lines { display: none; }
 .mshow-callouts { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); width: min(var(--wrap), 100%); }
@@ -1743,10 +1742,10 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mshow-note { color: var(--m-sand); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8125rem !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.motion .mshow { height: 780svh; }
+  html.motion .mshow { height: 810svh; }
   html.motion .mshow-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; }
   html.motion .mshow-cam { position: absolute; left: 0; top: 0; width: min(36rem, 40vw); will-change: transform, opacity; }
-  html.motion .mshow-seq, html.motion .mshow-front { display: block; opacity: 0; }
+  html.motion .mshow-front { display: block; opacity: 0; }
   html.motion .mshow-flip, html.motion .mrise-layer { will-change: transform; }
   html.motion .mshow:not([data-ready]) .mshow-cam { opacity: 0; }
   html.motion .mshow-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
@@ -1761,7 +1760,7 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
   /* Phones: the hoodie sits in the upper part; text and boxes sit at the bottom, above the bar. */
-  html.motion .mshow { height: 780svh; }
+  html.motion .mshow { height: 810svh; }
   html.motion .mshow-cam { width: min(78vw, 40svh); }
   html.motion .mshow-copy, html.motion .mshow-box { left: var(--s4); right: var(--s4); width: auto; top: auto; bottom: calc(4.75rem + env(safe-area-inset-bottom)); margin-top: 0; }
   html.motion .mshow-copy { text-align: center; align-items: center; }
