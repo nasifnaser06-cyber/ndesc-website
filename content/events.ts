@@ -32,14 +32,17 @@ export type ClubEvent = {
   partners?: string;
   sources?: { title: string; url: string }[];
   /** Poster or banner. Files go in public/, e.g. public/ness/. `name` is the file name without the width and extension. */
-  poster?: { name: string; widths: number[]; alt: string; social?: string };
+  poster?: { name: string; widths: number[]; alt: string; social?: string; socialAlt?: string; socialSize?: [number, number] };
 };
 
 /** The official NESS X banner, used on the home page, the NESS page and the event page. */
 export const ness2027Banner = {
   name: "/ness/ness-2027",
   widths: [768, 1280, 1920],
-  social: "/ness/ness-2027-og.jpg",
+  /** Link preview picture (Mahmud, 27 Dec 2026): the 10th NESS snowflake banner, 1200x628. */
+  social: "/ness/ness-x-og.jpg",
+  socialAlt: "10th National Earth and Space Summit 2027, 28 to 30 January 2027: the summit's ice snowflake emblem over the Earth under the northern lights, with the Notre Dame College and club logos.",
+  socialSize: [1200, 628] as [number, number],
   alt: "NESS X, the 10th National Earth and Space Summit: two polar bears on melting ice reach towards each other under a pastel sky, with the Notre Dame College and club logos.",
 };
 
