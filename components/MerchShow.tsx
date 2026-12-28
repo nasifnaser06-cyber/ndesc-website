@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { merch, merchCallouts } from "@/content/merch";
-import { glideIntoShow } from "@/lib/merchGlide";
+import { glideIntoShow, glideToElement } from "@/lib/merchGlide";
 
 /**
  * The merch page's scroll show (preview, 27 Dec 2026, Mahmud's storyboard). One pinned stage and
@@ -83,8 +83,8 @@ function keys(phone: boolean): Key[] {
 
 /**
  * "Keep scrolling ↓" in each step (Mahmud, 28 Dec 2026): where its tap glides to, in screens. Each
- * stop is the middle of the next box's fully shown stretch (WINDOWS b..c). The fit box sits beside
- * the fully zoomed-out hoodie, so it is the last stop and has no link of its own.
+ * stop is the middle of the next box's fully shown stretch (WINDOWS b..c). The fit box (the fully
+ * zoomed-out hoodie) links on to the size chart below the show (Mahmud, 28 Dec 2026).
  */
 const NEXT: Record<string, number> = {
   copy: 2.24 * K, // star map close-up
@@ -341,7 +341,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               {c.note && <p className="mshow-note">{c.note}</p>}
-              {NEXT[c.key] !== undefined && <Cue to={NEXT[c.key]} />}
+              {NEXT[c.key] !== undefined ? <Cue to={NEXT[c.key]} /> : <Cue to="sizes" />}
             </li>
           ))}
         </ol>
@@ -351,9 +351,10 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
 }
 
 /** "Keep scrolling ↓" inside the show: glides to the next step. Shown only while the show runs. */
-function Cue({ to }: { to: number }) {
+function Cue({ to }: { to: number | string }) {
+  const go = () => (typeof to === "number" ? glideIntoShow(to, true) : glideToElement(to, true));
   return (
-    <button type="button" className="mshow-cue" onClick={() => glideIntoShow(to, true)}>
+    <button type="button" className="mshow-cue" onClick={go}>
       Keep scrolling <span className="mhero-cue-arrow" aria-hidden="true">↓</span>
     </button>
   );

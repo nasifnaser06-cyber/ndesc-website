@@ -11,19 +11,34 @@ const sine = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t); // sine in-out, p
 
 /**
  * slow: the links inside the show (Mahmud, 28 Dec 2026: "too fast.. make it delay and smooth so
- * that the motion is seen"). About 3.4s per screen of travel, square-root scaled, 2.8s to 4.2s,
- * on a sine curve so the middle never rushes. The opening link keeps its approved 1.4 to 2.8s glide.
+ * that the motion is seen", then "too slow now.. increase it a little"). About 2.7s per screen of
+ * travel, square-root scaled, 2.2s to 3.4s (was 3.4s, 2.8 to 4.2s), on a sine curve so the middle
+ * never rushes. The opening link keeps its approved 1.4 to 2.8s glide.
  */
 export function glideIntoShow(screens: number, slow = false): boolean {
   const show = document.getElementById("story");
-  if (!show || !document.documentElement.classList.contains("motion")) return false;
+  if (!show) return false;
+  return glide(() => show.getBoundingClientRect().top + window.scrollY + screens * stageScreen(), slow);
+}
+
+/** Glide so that an element's top sits just below the top of the screen (the fit box's link to the size chart). */
+export function glideToElement(id: string, slow = false): boolean {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  return glide(() => el.getBoundingClientRect().top + window.scrollY - 16, slow);
+}
+
+const stageScreen = () => document.querySelector<HTMLElement>(".mshow-stage")?.clientHeight || window.innerHeight;
+
+function glide(target: () => number, slow: boolean): boolean {
+  if (!document.documentElement.classList.contains("motion")) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const from = window.scrollY;
-  const screen = document.querySelector<HTMLElement>(".mshow-stage")?.clientHeight || window.innerHeight;
-  const to = show.getBoundingClientRect().top + from + screens * screen;
+  const screen = stageScreen();
+  const to = Math.min(target(), document.documentElement.scrollHeight - window.innerHeight);
   const dist = to - from;
   const dur = slow
-    ? Math.min(4200, Math.max(2800, 3400 * Math.sqrt(Math.abs(dist) / screen)))
+    ? Math.min(3400, Math.max(2200, 2700 * Math.sqrt(Math.abs(dist) / screen)))
     : Math.min(2800, Math.max(1400, 2200 * Math.sqrt(Math.abs(dist) / (1.9 * screen))));
   const ease = slow ? sine : cubic;
   const html = document.documentElement;
