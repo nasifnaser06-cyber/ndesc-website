@@ -14,7 +14,7 @@ export const photosphere = {
   brief:
     "The universe is full of wonders. Your perspective makes them extraordinary. Whether through a camera lens, a creative canvas, or artificial intelligence, bring your vision of Earth and beyond to life. Showcase your creativity at Photosphere 7.0, where imagination knows no boundaries.",
   intro: [
-    "Photosphere 7.0 is the visual art competition and exhibition of NESS X, the 10th National Earth and Space Summit. The artworks and photographs you submit go on display for everyone at the summit. Photography, design or AI art: choose how you express yourself, and show us how you capture our universe.",
+    "Photosphere 7.0 is the visual art competition and exhibition of NESS X, the 10th National Earth and Space Summit. The artworks and photographs you submit go on display for everyone at the summit. Photography, design or digital art: choose how you express yourself, and show us how you capture our universe.",
     "As the visual heart of NESS X, Photosphere brings the wonders of nature and outer space to a wider audience through the lens and imagination of talented photographers and artists.",
   ],
   categories: [
@@ -42,9 +42,10 @@ export const photosphere = {
       form: "https://forms.gle/tAi1CUcxhv4aE21E7",
     },
     {
-      name: "AI Art",
+      // Renamed from "AI Art" (Mahmud, 28 Dec 2026). Same Google Form.
+      name: "Digital Art",
       cats: ["PS-C"],
-      desc: "Pair human imagination with generative AI to create a standout visual. Use your prompts to blend science and creativity into a single frame.",
+      desc: "Create a standout digital artwork that blends science and creativity into a single frame.",
       form: "https://forms.gle/DkUg2SRedi1fnJMf9",
     },
   ],

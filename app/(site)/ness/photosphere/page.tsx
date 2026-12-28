@@ -6,7 +6,7 @@ import { ContactLink, FormButton } from "@/components/bits";
 import BgDrift from "@/components/BgDrift";
 
 const title = "Photosphere 7.0";
-const lead = "The visual art competition and exhibition of NESS X. Astro and eco photography, poster design and AI art. Free to submit.";
+const lead = "The visual art competition and exhibition of NESS X. Astro and eco photography, poster design and digital art. Free to submit.";
 
 export async function generateMetadata() {
   const lang: Locale = "en";

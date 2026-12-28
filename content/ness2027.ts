@@ -181,7 +181,7 @@ export const soloSegments: Segment[] = [
       { name: "Astro Photography", cats: ["PS-J", "PS-S"], desc: "Star trails, constellations, galaxies, nebulae: whatever in the night sky has mesmerised you most.", form: psForm("Astro Photography") },
       { name: "Eco Photography", cats: ["PS-J", "PS-S"], desc: "The raw, intricate nature of our Earth from your own perspective.", form: psForm("Eco Photography") },
       { name: "Poster Designing", cats: ["PS-C"], desc: "Posters that turn complex scientific or environmental ideas into striking, easy-to-grasp visuals.", form: psForm("Poster Designing") },
-      { name: "AI Art", cats: ["PS-C"], desc: "Human imagination paired with generative AI, blending science and creativity in a single frame.", form: psForm("AI Art") },
+      { name: "Digital Art", cats: ["PS-C"], desc: "A standout digital artwork blending science and creativity in a single frame.", form: psForm("Digital Art") },
     ],
   },
 ];
