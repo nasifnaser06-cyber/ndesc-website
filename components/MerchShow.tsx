@@ -353,7 +353,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
 /** "Keep scrolling ↓" inside the show: glides to the next step. Shown only while the show runs. */
 function Cue({ to }: { to: number }) {
   return (
-    <button type="button" className="mshow-cue" onClick={() => glideIntoShow(to)}>
+    <button type="button" className="mshow-cue" onClick={() => glideIntoShow(to, true)}>
       Keep scrolling <span className="mhero-cue-arrow" aria-hidden="true">↓</span>
     </button>
   );
