@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { merch, merchCallouts } from "@/content/merch";
+import { glideIntoShow } from "@/lib/merchGlide";
 
 /**
  * The merch page's scroll show (preview, 27 Dec 2026, Mahmud's storyboard). One pinned stage and
@@ -79,6 +80,18 @@ function keys(phone: boolean): Key[] {
     { t: 7.4 * K, a: C, to: [0.5, phone ? 0.3 : 0.4], s: 0.45, rz: 0, o: 0 },
   ];
 }
+
+/**
+ * "Keep scrolling ↓" in each step (Mahmud, 28 Dec 2026): where its tap glides to, in screens. Each
+ * stop is the middle of the next box's fully shown stretch (WINDOWS b..c). The fit box sits beside
+ * the fully zoomed-out hoodie, so it is the last stop and has no link of its own.
+ */
+const NEXT: Record<string, number> = {
+  copy: 2.24 * K, // star map close-up
+  map: 4.6 * K, // club emblem (the back-to-front change plays on the way)
+  emblem: 5.56 * K, // fleece close-up
+  fleece: 6.56 * K, // fit: the whole hoodie, zoomed out
+};
 
 /** When each box is shown: fade in from t0 to t1, out from t2 to t3 (screens). Fit is matched last. */
 const WINDOWS: Record<string, [number, number, number, number]> = {
@@ -200,6 +213,7 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
 
       const oc = ramp(t, WINDOWS.copy);
       cp.style.opacity = oc.toFixed(3);
+      cp.style.visibility = oc > 0.01 ? "visible" : "hidden"; // an invisible "Keep scrolling" must not take taps
       cp.style.transform = `translate3d(0, ${((1 - oc) * 24).toFixed(1)}px, 0)`;
 
       merchCallouts.forEach((c, n) => {
@@ -292,7 +306,8 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
         <div ref={copy} className="mshow-copy">
           <p className="merch-kicker">The back print</p>
           <h2 id="h-rise" className="merch-h2 mshow-title">Wear the night the club was born</h2>
-          <p className="mshow-lead">The star map on the back is the sky above Notre Dame College on {merch.date}. Keep scrolling to see every detail.</p>
+          <p className="mshow-lead">The star map on the back is the sky above Notre Dame College on {merch.date}.</p>
+          <Cue to={NEXT.copy} />
         </div>
         <div ref={cam} className="mshow-cam" aria-hidden="true">
           <div ref={flip} className="mshow-flip">
@@ -326,10 +341,20 @@ export default function MerchShow({ layers }: { layers: ReactNode }) {
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               {c.note && <p className="mshow-note">{c.note}</p>}
+              {NEXT[c.key] !== undefined && <Cue to={NEXT[c.key]} />}
             </li>
           ))}
         </ol>
       </div>
     </div>
+  );
+}
+
+/** "Keep scrolling ↓" inside the show: glides to the next step. Shown only while the show runs. */
+function Cue({ to }: { to: number }) {
+  return (
+    <button type="button" className="mshow-cue" onClick={() => glideIntoShow(to)}>
+      Keep scrolling <span className="mhero-cue-arrow" aria-hidden="true">↓</span>
+    </button>
   );
 }

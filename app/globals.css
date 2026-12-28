@@ -1720,6 +1720,14 @@ body:has(.merch-bg) main :is(.btn, button, table) { font-family: inherit; }
 .mhero-tags { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3); }
 .mhero-cue { margin-top: var(--s4); display: inline-flex; flex-direction: row; align-items: center; gap: 0.45em; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; min-height: 44px; justify-content: center; }
 .mhero-cue:hover { color: var(--m-sand); }
+/* "Keep scrolling ↓" inside the scroll show (Mahmud, 28 Dec 2026): same look as the opening's, a
+   button that glides to the next step. Hidden when the show is a plain list (no JS, reduced motion). */
+.mshow-cue { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .mshow-cue { display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; margin: var(--s1) 0 calc(-1 * var(--s2)); padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--haze); font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  html.motion .mshow-cue:hover { color: var(--m-sand); }
+  html.motion .mshow-cue .mhero-cue-arrow { animation: mcue 1.8s ease-in-out infinite; }
+}
 .mhero-cue-arrow { display: inline-block; font-size: 1.6em; line-height: 1; letter-spacing: 0; font-weight: 600; }
 /* The star map with its coordinates and date (.mhero-art). Phones: the wrapper steps aside and
    everything stays one centred stack. */
