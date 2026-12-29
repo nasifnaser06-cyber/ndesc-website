@@ -15,9 +15,9 @@ const navItems = [
   { key: "home", to: "/" },
   { key: "nessX", to: "/ness" },
   { key: "photosphere", to: "/ness/photosphere" },
-  { key: "explore", to: "/explore" },
-  // Merch page in the header (Mahmud, 27 Dec 2026).
+  // Merch page in the header (Mahmud, 27 Dec 2026), before Explore (29 Dec 2026).
   { key: "merch", to: "/merch" },
+  { key: "explore", to: "/explore" },
   { key: "executives", to: "/executives" },
   { key: "about", to: "/about" },
 ] as const;

@@ -1604,6 +1604,9 @@ body:has(.home-bg) .site-footer { background: rgba(10, 23, 30, 0.6); }
 /* Site-wide since 27 Nov 2026 (every page but the NESS X section): page heroes drop their own navy sky
    so the backdrop shows through; on the homepage the drawn star dots step aside for the photo's real ones. */
 body:has(.home-bg) .sky { background: transparent; }
+/* Home: smaller gap between "Learn more about us" and "One club. Two worlds." (Mahmud, 29 Dec 2026):
+   was 160px (hero 64px + section 96px), now 96px. */
+body:has(.home-bg) .sky + .section { padding-top: var(--s6); }
 body:has(.home-bg:not(.site-tint)) .sky .stars { display: none; }
 /* Other pages: the homepage's dark blue-green veil colour as a plain backdrop, no photo. */
 .home-bg.site-tint { background: linear-gradient(180deg, #0f222a 0%, #0c1b23 45%, #0a161d 100%); }
